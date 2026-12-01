@@ -42,10 +42,15 @@ TARGET_SCREEN_DENSITY := 235
 
 # Kernel
 BOARD_KERNEL_BASE := 0x00000000
-BOARD_KERNEL_CMDLINE := androidboot.configfs=true androidboot.hardware=monterey ehci-hcd.park=3 lpm_levels.sleep_disabled=1 msm_rtb.filter=0x237 sched_enable_hmp=1 sched_enable_power_aware=1 service_locator.enable=1 softdog.soft_panic=1 swiotlb=2048 user_debug=31 bootver=1596585601 cursysver=1596585601 minsysver=1 androidboot.selinux=permissive
+BOARD_KERNEL_CMDLINE := androidboot.configfs=true androidboot.hardware=monterey ehci-hcd.park=3 lpm_levels.sleep_disabled=1 msm_rtb.filter=0x237 sched_enable_hmp=1 sched_enable_power_aware=1 service_locator.enable=1 softdog.soft_panic=1 swiotlb=2048 user_debug=31 bootver=1596585601 cursysver=1596585601 minsysver=1 veritykeyid=id:cc158dc3bf03e76f1e4f8e38b2841cb9f2d421e4 androidboot.selinux=permissive
 # Bring-up only: permissive SELinux until a sepolicy exists. Only honoured on
-# userdebug/eng builds. Dropped from the stock cmdline: buildvariant=user and
-# Meta's dm-verity key id (our system image is not signed with Meta's key).
+# userdebug/eng builds. Dropped from the stock cmdline: buildvariant=user (the
+# build appends buildvariant=userdebug itself).
+# veritykeyid must stay: the bootloader sets up dm-android-verity on system,
+# and without a key id the kernel restarts with "dm-verity device corrupted"
+# (the "Your device is corrupt" screen and a boot loop). With the key id, an
+# unlocked device (verifiedbootstate=orange) maps our unsigned system without
+# verity (drivers/md/dm-android-verity.c: "Allow invalid metadata when unlocked").
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 TARGET_KERNEL_CONFIG := monterey_defconfig
