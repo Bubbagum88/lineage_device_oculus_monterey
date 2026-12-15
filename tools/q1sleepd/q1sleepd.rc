@@ -1,0 +1,7 @@
+# Not started at boot. Log-only run: setprop ctl.start q1sleepd ; logcat -s q1sleepd
+# Acting run: change the line below to -a (screen sleep/wake and ovrstub), then start it.
+service q1sleepd /system/bin/q1sleepd -l -v
+    class late_start
+    user root
+    disabled
+    oneshot

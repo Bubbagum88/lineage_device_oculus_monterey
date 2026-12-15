@@ -1,7 +1,8 @@
 # Sleep when the headset is taken off
 
-Status: state machine written and host-tested (`tools/q1sleepd/`). The daemon around it (prox
-input, screen output, ovrstub hand-off) is not written and nothing is tested on a headset.
+Status: state machine written and host-tested (`tools/q1sleepd/`). The daemon `q1sleepd.cpp` is
+written but NOT compiled (no AOSP tree here) and nothing is tested on a headset. Treat it as a draft
+that needs a build fix pass.
 
 ## What stock does (read from the v50 decompile, not seen on a headset)
 - The sensors HAL exposes the MCU's prox sensor as a power-state callback with four events:
@@ -33,7 +34,13 @@ input, screen output, ovrstub hand-off) is not written and nothing is tested on 
   of what trackingservice does with STANDBY).
 - Inputs (to write): screen on/off from Android; settings from properties (`persist.q1.autosleep_s`,
   `persist.q1.autowake`). Prox: see open question.
-- Open question, needs a decision before code: how to read prox. Options: (a) a hwbinder client for
+- Decided (a): hwbinder client. Codes from the generated Java interface: IPowerstate 1 register,
+  2 unregister, 3 isMounted, 4 setBackoff(int), 5 setEnabled(bool); callback 1 oneway
+  notifyPowerstateEvent(int32): 0 up, 1 down, 2 prox on, 3 prox off.
+- Run: `q1sleepd -l -v` (log only, rc file, `setprop ctl.start q1sleepd`), read `logcat -s q1sleepd`.
+  Only after the events look right, `-a`. Gap: Android's own screen on/off (power key) is not fed to
+  the state machine yet.
+- Was open, now settled: how to read prox. Options: (a) a hwbinder client for
   `IPowerstate` (needs its transaction codes; they are not in the tree), (b) read
   `/dev/syncboss_powerstate0` ourselves (message format is only known from strings), (c) a small
   Java or shell shim in Meta's userspace. (a) matches stock. A first run with `-v` logging the
