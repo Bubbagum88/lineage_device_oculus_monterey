@@ -125,3 +125,8 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/oculus/monterey/monterey-vendor.mk)
+
+# Stereo boot animation (2880x800 frames, measured scaling: x 1:1, y = 1600/height;
+# art 50 px inward per eye). See docs/bringup/CHANGES-tracking.md, test 34.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilts/bootanimation/bootanimation.zip:$(TARGET_COPY_OUT_SYSTEM)/media/bootanimation.zip

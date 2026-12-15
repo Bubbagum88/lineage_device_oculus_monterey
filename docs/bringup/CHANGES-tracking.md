@@ -24,6 +24,8 @@ HAND = done by hand on a running headset (not in any image).
 | 32 | calibrationserver + rc (service calibration_svr, /persist/calibration dirs) + /system/etc/calibration/distortion-mesh.bin (stock) | IMAGE |
 | 32 | q1posed rc: start `q1posed serve 500` when trackingservice is running | IMAGE |
 | 32 | bootanimation = stereo Lineage anim, variant A | IMAGE |
+| 33 | calibration_svr before trackingservice (rc `on property:init.svc.calibration_svr=running` -> start trackingservice) | IMAGE, cold boot not yet verified |
+| 34 | bootanimation = FINAL measured 2880x800, 50 px inward (md5 1b3f6dbb...), now PRODUCT_COPY_FILES in device.mk | IMAGE + TREE |
 
 Rule: any change tried by hand (pushed lib, stub, directory, property, rc
 line) gets a row here with status HAND when tried and TREE once committed.
