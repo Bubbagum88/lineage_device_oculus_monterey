@@ -18,7 +18,12 @@ HAND = done by hand on a running headset (not in any image).
 | 28 | libhexagon.so, libadsprpc_system.so in the private lib dir | IMAGE |
 | 30 | ovrstub (/system/bin, user system, rc) | IMAGE |
 | 30 | q1posed (/system/bin, rc disabled, root) | IMAGE |
-| 30 | stereo boot logos meta_logo-L/R/plain .png in /system/etc | IMAGE |
+| 30 | stereo boot logos meta_logo-L/R/plain .png in /system/etc | dropped in 31 (Lineage uses AOSP bootanimation) |
+| 31 | vrfocusserver + rc (service vrfocus, root, private env) | IMAGE (head tracking works) |
+| 31 | /system/media/bootanimation.zip = side-by-side stereo version (boot-logo thread) | IMAGE |
+| 32 | calibrationserver + rc (service calibration_svr, /persist/calibration dirs) + /system/etc/calibration/distortion-mesh.bin (stock) | IMAGE |
+| 32 | q1posed rc: start `q1posed serve 500` when trackingservice is running | IMAGE |
+| 32 | bootanimation = stereo Lineage anim, variant A | IMAGE |
 
 Rule: any change tried by hand (pushed lib, stub, directory, property, rc
 line) gets a row here with status HAND when tried and TREE once committed.
