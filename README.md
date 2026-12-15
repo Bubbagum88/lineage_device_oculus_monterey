@@ -5,10 +5,12 @@ An attempt to run LineageOS on the original Oculus Quest (2019, codename
 tree: the build configuration that tells LineageOS how to build for this
 headset.
 
-> **Status: experimental. It has never booted.** No build from this tree has
-> been tested on a headset yet. Even once it boots, it will be flat 2D Android:
-> head tracking, controller tracking and Meta's VR compositor are not part of
-> LineageOS. See [What works](#what-works) below.
+> **Status: experimental, boots.** On 2026-12-14 a patched bring-up image
+> reached `sys.boot_completed=1` on a Quest 1 (slot b, about 35 s) and started
+> the LineageOS setup wizard. The fixes found on the way are now in this tree
+> but **not yet built from it**. It is flat 2D Android: head tracking,
+> controller tracking and Meta's VR compositor are not part of LineageOS. For
+> testing on your own headset read [docs/DEV-PREVIEW.md](docs/DEV-PREVIEW.md).
 
 ## Branches
 
@@ -26,9 +28,12 @@ how it boots: Android 14 dropped support for legacy system-as-root.
 
 | Part | State |
 |---|---|
-| Build configuration | Fixed for each branch by reading LineageOS's build system; **no full build yet** |
-| Boot | Never tested |
-| Display, Wi-Fi, audio, Bluetooth | Blobs listed in `proprietary-files.txt`; untested |
+| Build configuration | 17.1 builds (2026-11-20); the boot fixes of 2026-12-14 are in the tree but not built yet |
+| Boot | Boots to the LineageOS setup wizard on slot b (patched bring-up image, 2026-12-14) |
+| Display, GPU | Work (boot animation and setup wizard drawn by SurfaceFlinger with Adreno GLES) |
+| Wi-Fi, audio, Bluetooth, sensors | Untested |
+| /data | In RAM for bring-up (ext4 on a loop device): nothing survives a reboot, the stock userdata is never touched |
+| Meta libutils/liblog | Meta's display blobs need Meta's `libutils`/`liblog` (StaticString16, `__android_log_buf_assert`). The test images used Meta's copies; a source fix (libutils patch) is still to do |
 | SELinux | No policy yet; permissive for bring-up (userdebug builds only) |
 | Head / controller tracking, VR compositor | **Not provided.** These live in Meta's system apps and services, not in LineageOS |
 
