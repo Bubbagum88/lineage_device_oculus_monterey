@@ -1,10 +1,12 @@
 /dev/block/bootdevice/by-name/system                             /                        ext4     ro,barrier=1          wait,slotselect
-# BRING-UP: /data lives in RAM so the first boots never touch the stock
-# userdata (Meta's encrypted data stays as it is, and nothing persists across
-# reboots). It is ext4 on /dev/block/loop7, made by lineage-ramdata.sh just
-# before mount_all --late: plain tmpfs has no user.* xattrs, so PackageManager
-# wiped user 0 and vold sent the device to recovery ("prepareUserData failed").
-# tmpfs stays as the fallback. Put the userdata line back before daily use:
+# /data: stock keeps its userdata (Meta's encrypted data stays as it is). It is
+# ext4 on /dev/block/loop7, set up by lineage-ramdata.sh just before
+# mount_all --late: an 8 GB image file on the shared userdata
+# (/data/lineage/data.img, made from rooted stock with
+# tools/lineage-make-data.sh), or a fresh ext4 in RAM when that file is missing
+# (nothing persists). Plain tmpfs has no user.* xattrs (PackageManager wiped
+# user 0, "prepareUserData failed"), so tmpfs is only the last fallback.
+# For a device that runs only LineageOS, the full userdata line is:
 # /dev/block/bootdevice/by-name/userdata                           /data                    ext4     noatime,nosuid,nodev,barrier=1,noauto_da_alloc       latemount,wait,check,formattable,fileencryption=ice,reservedsize=128M
 /dev/block/loop7                                                 /data                    ext4     noatime,nosuid,nodev       latemount
 tmpfs                                                            /data                    tmpfs    nosuid,nodev,noatime,mode=0771,uid=1000,gid=1000       latemount

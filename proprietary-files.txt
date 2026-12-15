@@ -85,7 +85,6 @@ vendor/lib/hw/gralloc.msm8998.so
 vendor/lib/hw/hwcomposer.msm8998.so
 vendor/lib/hw/memtrack.msm8998.so
 vendor/lib/hw/vulkan.msm8998.so
-vendor/lib/libEGL_adreno.so
 vendor/lib/libadreno_utils.so
 vendor/lib/libdiag.so
 vendor/lib/libdrmutils.so
@@ -122,7 +121,6 @@ vendor/lib64/hw/gralloc.msm8998.so
 vendor/lib64/hw/hwcomposer.msm8998.so
 vendor/lib64/hw/memtrack.msm8998.so
 vendor/lib64/hw/vulkan.msm8998.so
-vendor/lib64/libEGL_adreno.so
 vendor/lib64/libadreno_utils.so
 vendor/lib64/libdiag.so
 vendor/lib64/libdrmutils.so
@@ -475,7 +473,6 @@ vendor/lib/libAlacSwDec.so
 vendor/lib/libApeSwDec.so
 vendor/lib/libC2D2.so
 vendor/lib/libFlacSwDec.so
-vendor/lib/libGLESv2_adreno.so
 vendor/lib/libGPreqcancel.so
 vendor/lib/libGPreqcancel_svc.so
 vendor/lib/libI420colorconvert.so
@@ -520,7 +517,6 @@ vendor/lib64/libAlacSwDec.so
 vendor/lib64/libApeSwDec.so
 vendor/lib64/libC2D2.so
 vendor/lib64/libFlacSwDec.so
-vendor/lib64/libGLESv2_adreno.so
 vendor/lib64/libGPreqcancel.so
 vendor/lib64/libGPreqcancel_svc.so
 vendor/lib64/libI420colorconvert.so

@@ -21,11 +21,18 @@ ALL_DEFAULT_INSTALLED_MODULES += $(WCNSS_INI_SYMLINK)
 # Without firmware_mnt the modem partition (GPU zap shader, modem firmware)
 # never mounts; the rfs links are the modem's and ADSP's remote file system;
 # the firmware links point SyncBoss, the battery and Wi-Fi at /persist.
+# The Adreno links: stock has lib{,64}/lib{EGL,GLESv2}_adreno.so as links to
+# egl/. Separate copies load the driver twice in one process, and the GL
+# driver then answers with its stub ("Adreno 4XX, ES 3.0"), so no UI draws.
 MONTEREY_FIRMWARE_MNT := $(TARGET_OUT_VENDOR)/firmware_mnt
 $(MONTEREY_FIRMWARE_MNT):
 	@mkdir -p $@
 
 MONTEREY_VENDOR_LINKS := \
+    lib/libEGL_adreno.so:egl/libEGL_adreno.so \
+    lib/libGLESv2_adreno.so:egl/libGLESv2_adreno.so \
+    lib64/libEGL_adreno.so:egl/libEGL_adreno.so \
+    lib64/libGLESv2_adreno.so:egl/libGLESv2_adreno.so \
     firmware/PROX_PS_CAL_VERSION:/persist/PROX_PS_CAL_VERSION \
     firmware/PROX_PS_CANC:/persist/PROX_PS_CANC \
     firmware/PROX_PS_THDH:/persist/PROX_PS_THDH \

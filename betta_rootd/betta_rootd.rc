@@ -1,0 +1,6 @@
+# betta_rootd: root for Betta's own helper only (see betta_rootd.c).
+# TODO(selinux): own domain; runs unconfined while the build is permissive.
+service betta_rootd /system/bin/betta_rootd
+    class late_start
+    user root
+    group root

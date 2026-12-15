@@ -105,6 +105,10 @@ PRODUCT_ENFORCE_RRO_TARGETS := *
 # Product characteristics
 PRODUCT_CHARACTERISTICS := nosdcard
 
+# Betta root service (Lineage 17.1 has no su)
+PRODUCT_PACKAGES += \
+    betta_rootd
+
 # Rootdir
 PRODUCT_PACKAGES += \
     fstab.monterey \
