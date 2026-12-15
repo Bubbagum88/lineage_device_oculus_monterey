@@ -1,0 +1,32 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// betta_rootd: root for Betta's own helper only (see betta_rootd.c).
+
+cc_defaults {
+    name: "betta_rootd_defaults",
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}
+
+cc_binary {
+    name: "betta_rootd",
+    defaults: ["betta_rootd_defaults"],
+    srcs: ["betta_rootd.c"],
+    init_rc: ["betta_rootd.rc"],
+    required: ["betta_rootd.conf", "betta_su"],
+}
+
+// Installed as /system/bin/su (before AOSP's debug-only /system/xbin/su in
+// PATH). No setuid bit: it only forwards to betta_rootd.
+cc_binary {
+    name: "betta_su",
+    stem: "su",
+    defaults: ["betta_rootd_defaults"],
+    srcs: ["su.c"],
+}
+
+prebuilt_etc {
+    name: "betta_rootd.conf",
+    src: "betta_rootd.conf",
+}
