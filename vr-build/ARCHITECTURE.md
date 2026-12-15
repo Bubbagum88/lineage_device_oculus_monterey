@@ -9,6 +9,8 @@ Status words follow the rest of this repo: **seen** = observed on a headset, **b
 only, **plan** = not written. Facts were read from the repos on 2026-12-15 (device tree cf28fab,
 monado-quest1 6397a109, betta-quest main/lineage); nothing here was run for this page.
 
+See also [OPTIONS.md](OPTIONS.md) (every researched option per layer, and build profiles) and [RESOURCES.md](RESOURCES.md) (outside projects, licences, credit).
+
 ## 1. The layers, bottom to top
 
 ```
