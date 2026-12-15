@@ -26,6 +26,7 @@ HAND = done by hand on a running headset (not in any image).
 | 32 | bootanimation = stereo Lineage anim, variant A | IMAGE |
 | 33 | calibration_svr before trackingservice (rc `on property:init.svc.calibration_svr=running` -> start trackingservice) | IMAGE, cold boot not yet verified |
 | 34 | bootanimation = FINAL measured 2880x800, 50 px inward (md5 1b3f6dbb...), now PRODUCT_COPY_FILES in device.mk | IMAGE + TREE |
+| 35 | trackingservice start waits for the HMDCalibration binder service (new /system/bin/track_wait.sh run by rc service trk_wait; trackingservice.rc trigger now starts trk_wait). Test 34 cold boot: trackingservice started too early, `ls` None connected until a manual restart | IMAGE, cold boot to verify |
 
 Rule: any change tried by hand (pushed lib, stub, directory, property, rc
 line) gets a row here with status HAND when tried and TREE once committed.

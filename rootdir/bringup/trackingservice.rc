@@ -1,0 +1,43 @@
+# Meta's tracking service on LineageOS (test 23). Meta's own system libraries
+# live in /system/lib64/oculus-tracking and are loaded ONLY by this service:
+# put in /system/lib64 they shadow the vendor copies other services use
+# (test 22 bootloop). libtrackshim.so stands in for
+# PermissionController::getPackageForPid, which Meta's libbinder has and
+# LineageOS's does not.
+on post-fs-data
+    mkdir /data/misc/tracking 0777 system system
+
+on early-boot
+    mkdir /dev/cpuset/tracking 0750 root system
+    write /dev/cpuset/tracking/cpus 0-3
+    write /dev/cpuset/tracking/mems 0
+    chmod 0664 /dev/cpuset/tracking/tasks
+    mkdir /dev/cpuset/object_tracking
+    write /dev/cpuset/object_tracking/cpus 0-3
+    write /dev/cpuset/object_tracking/mems 0
+    chown system system /dev/cpuset/object_tracking
+    chown system system /dev/cpuset/object_tracking/tasks
+    chmod 0664 /dev/cpuset/object_tracking/tasks
+
+service trackingservice /system/bin/trackingservice
+    class late_start
+    disabled
+    user system
+    group system uhid inet
+    capabilities SYS_NICE
+    setenv LD_LIBRARY_PATH /system/lib64/oculus-tracking
+    setenv LD_PRELOAD /system/lib64/oculus-tracking/libtrackshim.so
+    writepid /dev/cpuset/tracking/tasks
+    ioprio rt 4
+
+# trackingservice does not retry its HMDCalibration connection (test 31/34
+# finding), so start it only once that binder service is registered, not just
+# once calibration_svr is running (test 34: too early, controllers missing).
+service trk_wait /system/bin/sh /system/bin/track_wait.sh
+    disabled
+    oneshot
+    user root
+    group root
+
+on property:init.svc.calibration_svr=running
+    start trk_wait
