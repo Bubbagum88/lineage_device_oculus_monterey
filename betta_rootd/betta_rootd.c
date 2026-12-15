@@ -39,6 +39,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/socket.h>
+#include <sys/uio.h>
+#include <sys/wait.h>
 #include <sys/stat.h>
 #include <sys/un.h>
 #include <unistd.h>
@@ -52,6 +54,9 @@
 #define PACKAGES_DIR "/data/system"
 #endif
 
+#ifndef SHELL_PATH
+#define SHELL_PATH "/system/bin/sh"
+#endif
 #ifndef APP_PROCESS
 #define APP_PROCESS "/system/bin/app_process"
 #endif
@@ -63,6 +68,7 @@ struct conf {
     char helper_class[256];
     uint8_t certs[MAX_CERTS][32];
     int cert_count;
+    int bringup_shell;   /* adb shell (uid 2000) may run `su -c CMD` as root */
 };
 
 /* ---- logging: kernel log, readable with dmesg/logcat -b kernel ---- */
@@ -189,6 +195,7 @@ static int load_conf(struct conf *c) {
         char key[16], val[256];
         if (sscanf(line, "%15s %255s", key, val) != 2) continue;
         if (!strcmp(key, "package")) snprintf(c->package, sizeof(c->package), "%s", val);
+        else if (!strcmp(key, "bringup_shell")) c->bringup_shell = !strcmp(val, "yes");
         else if (!strcmp(key, "helper")) snprintf(c->helper_class, sizeof(c->helper_class), "%s", val);
         else if (!strcmp(key, "cert") && c->cert_count < MAX_CERTS) {
             if (unhex(val, strlen(val), c->certs[c->cert_count], 32) == 32) c->cert_count++;
@@ -346,6 +353,72 @@ static void answer(int fd, const char *text) {
     (void)!write(fd, text, strlen(text));
 }
 
+
+/* Reads the whole request, plus up to 3 fds (the client's stdin/out/err) sent with it. */
+static size_t read_request(int fd, char *req, int fds[3], int *nfds) {
+    size_t len = 0;
+    *nfds = 0;
+    for (;;) {
+        struct iovec iov = {.iov_base = req + len, .iov_len = BETTA_ROOTD_MAX_REQUEST - len};
+        union { struct cmsghdr h; char buf[CMSG_SPACE(3 * sizeof(int))]; } ctl;
+        struct msghdr msg = {.msg_iov = &iov, .msg_iovlen = 1, .msg_control = ctl.buf, .msg_controllen = sizeof(ctl.buf)};
+        ssize_t n = recvmsg(fd, &msg, MSG_CMSG_CLOEXEC);
+        if (n < 0 && errno == EINTR) continue;
+        for (struct cmsghdr *c = CMSG_FIRSTHDR(&msg); c; c = CMSG_NXTHDR(&msg, c)) {
+            if (c->cmsg_level == SOL_SOCKET && c->cmsg_type == SCM_RIGHTS) {
+                int cnt = (int)((c->cmsg_len - CMSG_LEN(0)) / sizeof(int));
+                int *data = (int *)CMSG_DATA(c);
+                for (int i = 0; i < cnt; i++) {
+                    if (*nfds < 3) fds[(*nfds)++] = data[i]; else close(data[i]);
+                }
+            }
+        }
+        if (n <= 0) break;
+        len += (size_t)n;
+        if (len == BETTA_ROOTD_MAX_REQUEST) break;
+    }
+    req[len] = 0;
+    return len;
+}
+
+/*
+ * Bring-up only (betta_rootd.conf: bringup_shell yes): adb's shell user may
+ * run `su -c COMMAND` and gets COMMAND run as root with its own stdio.
+ * Remove the line (or set it to no) and shell gets "permission denied" again.
+ */
+static void serve_shell(int fd, const struct conf *conf, uid_t uid) {
+    (void)conf;
+    char req[BETTA_ROOTD_MAX_REQUEST + 1];
+    int fds[3], nfds;
+    size_t len = read_request(fd, req, fds, &nfds);
+    const char *a0 = req;
+    const char *a1 = len > strlen(a0) + 1 ? a0 + strlen(a0) + 1 : NULL;
+    if (strcmp(a0, "-c") || !a1 || a1 + strlen(a1) + 1 != req + len || nfds < 3) {
+        answer(fd, "err only `su -c \"<command>\"` is supported\n");
+        for (int i = 0; i < nfds; i++) close(fds[i]);
+        close(fd);
+        return;
+    }
+    logf_("bring-up root shell for uid %u: %.200s", uid, a1);
+    pid_t pid = fork();
+    if (pid == 0) {
+        dup2(fds[0], 0); dup2(fds[1], 1); dup2(fds[2], 2);
+        for (int i = 3; i < 64; i++) close(i);
+        char *argv[] = {SHELL_PATH, "-c", (char *)a1, NULL};
+        char *envp[] = {"PATH=/product/bin:/apex/com.android.runtime/bin:/system/bin:/system/xbin:/vendor/bin",
+                        "ANDROID_ROOT=/system", "ANDROID_DATA=/data", "HOME=/data/local/tmp", NULL};
+        execve(argv[0], argv, envp);
+        _exit(127);
+    }
+    for (int i = 0; i < nfds; i++) close(fds[i]);
+    int status = 0;
+    if (pid < 0 || waitpid(pid, &status, 0) < 0) { answer(fd, "err fork/wait failed\n"); close(fd); return; }
+    char msg[32];
+    snprintf(msg, sizeof(msg), "exit %d\n", WIFEXITED(status) ? WEXITSTATUS(status) : 128 + WTERMSIG(status));
+    answer(fd, msg);
+    close(fd);
+}
+
 /* Handles one connection. Returns nothing; always closes fd. */
 static void serve(int fd) {
     struct ucred cred;
@@ -354,6 +427,8 @@ static void serve(int fd) {
 
     struct conf conf;
     if (load_conf(&conf) < 0) { answer(fd, "err not configured\n"); close(fd); return; }
+
+    if (cred.uid == 2000 && conf.bringup_shell) { serve_shell(fd, &conf, cred.uid); return; }
 
     long want_uid = package_uid(conf.package);
     if (want_uid < 0 || (long)cred.uid != want_uid) {
@@ -380,15 +455,9 @@ static void serve(int fd) {
 
     /* Request: NUL-separated su arguments; expect exactly: -c COMMAND */
     char req[BETTA_ROOTD_MAX_REQUEST + 1];
-    size_t len = 0;
-    for (;;) {
-        ssize_t n = read(fd, req + len, BETTA_ROOTD_MAX_REQUEST - len);
-        if (n < 0 && errno == EINTR) continue;
-        if (n <= 0) break;
-        len += (size_t)n;
-        if (len == BETTA_ROOTD_MAX_REQUEST) break;
-    }
-    req[len] = 0;
+    int fds[3], nfds;
+    size_t len = read_request(fd, req, fds, &nfds);
+    for (int i = 0; i < nfds; i++) close(fds[i]);   /* Betta's path needs none */
     const char *a0 = req;
     const char *a1 = len > strlen(a0) + 1 ? a0 + strlen(a0) + 1 : NULL;
     if (strcmp(a0, "-c") || !a1 || a1 + strlen(a1) + 1 != req + len) {
@@ -476,6 +545,13 @@ int main(void) {
         /* A stalled client must not block others for long. */
         struct timeval tv = {.tv_sec = 5};
         setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
-        serve(fd);
+        pid_t child = fork();
+        if (child == 0) {
+            signal(SIGCHLD, SIG_DFL);   /* serve_shell waits for its command */
+            close(srv);
+            serve(fd);
+            _exit(0);
+        }
+        close(fd);
     }
 }
