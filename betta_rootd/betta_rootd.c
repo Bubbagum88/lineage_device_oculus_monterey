@@ -386,6 +386,17 @@ static size_t read_request(int fd, char *req, int fds[3], int *nfds) {
  * run `su -c COMMAND` and gets COMMAND run as root with its own stdio.
  * Remove the line (or set it to no) and shell gets "permission denied" again.
  */
+/* The "Root access" switch in Betta Settings: /data/misc/betta_rootd/root_access holds "1". */
+#ifndef ROOT_ACCESS_FILE
+#define ROOT_ACCESS_FILE "/data/misc/betta_rootd/root_access"
+#endif
+static int root_access_on(void) {
+    char *v = read_file(ROOT_ACCESS_FILE, NULL);
+    int on = v && v[0] == '1';
+    free(v);
+    return on;
+}
+
 static void serve_shell(int fd, const struct conf *conf, uid_t uid) {
     (void)conf;
     char req[BETTA_ROOTD_MAX_REQUEST + 1];
@@ -428,7 +439,7 @@ static void serve(int fd) {
     struct conf conf;
     if (load_conf(&conf) < 0) { answer(fd, "err not configured\n"); close(fd); return; }
 
-    if (cred.uid == 2000 && conf.bringup_shell) { serve_shell(fd, &conf, cred.uid); return; }
+    if (cred.uid == 2000 && (conf.bringup_shell || root_access_on())) { serve_shell(fd, &conf, cred.uid); return; }
 
     long want_uid = package_uid(conf.package);
     if (want_uid < 0 || (long)cred.uid != want_uid) {
@@ -537,6 +548,13 @@ int main(void) {
     if (bind(srv, (struct sockaddr *)&addr, addr_len) < 0 || listen(srv, 4) < 0) {
         logf_("bind/listen: %s", strerror(errno));
         return 1;
+    }
+    /* Where Betta's RootHelper writes the Root access switch (root only). */
+    {
+        char dir[256];
+        snprintf(dir, sizeof(dir), "%s", ROOT_ACCESS_FILE);
+        char *slash = strrchr(dir, '/');
+        if (slash) { *slash = 0; mkdir(dir, 0700); }
     }
     logf_("listening on @%s", BETTA_ROOTD_SOCKET);
     for (;;) {
