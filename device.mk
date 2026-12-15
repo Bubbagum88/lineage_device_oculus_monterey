@@ -102,6 +102,10 @@ PRODUCT_SHIPPING_API_LEVEL := 25
 # Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
+# No lock screen (UNTESTED as a build overlay; set live on the headset with
+# `locksettings set-disabled true`, see docs/bringup/CHANGES-tracking.md, test 39)
+DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
+
 # Product characteristics
 PRODUCT_CHARACTERISTICS := nosdcard
 

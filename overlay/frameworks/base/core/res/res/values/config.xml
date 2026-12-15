@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No lock screen: the headset boots straight into the VR home (isaac, 12-15). -->
+<resources>
+    <bool name="config_disableLockscreenByDefault">true</bool>
+</resources>
