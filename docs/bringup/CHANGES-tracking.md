@@ -29,6 +29,7 @@ HAND = done by hand on a running headset (not in any image).
 | 35 | trackingservice start waits for the HMDCalibration binder service (new /system/bin/track_wait.sh run by rc service trk_wait; trackingservice.rc trigger now starts trk_wait). Test 34 cold boot: trackingservice started too early, `ls` None connected until a manual restart | IMAGE, cold boot to verify |
 | 36 | Monado runtime in /system (priv-app APK, libs, active_runtime.json, privapp permissions); see IMAGE-CONTENTS-T36-T37.md | IMAGE, untested |
 | 37 | Betta 0.38 priv-app + privapp permissions (debug key) | IMAGE, untested |
+| 38 | WORKAROUND: trk_watch service (track_watch.sh + trackwatch.rc) restarts trackingservice when the SyncBoss HAL reports more connected controllers than it lists. Finding (test 35 dmesg + hand tests): start order is right (calibration_svr 4.4 s, trk_wait, trackingservice 7.8 s) but trackingservice only lists controllers connected when it starts; /dev/q1track/controllers and ovrstub.log do not exist, so ovrstub's announce path is not what feeds it. Real cause open | IMAGE, untested |
 
 Rule: any change tried by hand (pushed lib, stub, directory, property, rc
 line) gets a row here with status HAND when tried and TREE once committed.
