@@ -33,3 +33,17 @@ HAND = done by hand on a running headset (not in any image).
 
 Rule: any change tried by hand (pushed lib, stub, directory, property, rc
 line) gets a row here with status HAND when tried and TREE once committed.
+
+## Tests 39 and later (12-15 loop, drops of Monado)
+
+| Test | Change | Status |
+|---|---|---|
+| 39 | `track_watch.sh` v2 (sha256 2ca6489a...): waits for HMDCalibration, then for a controller on the radio, restarts trackingservice once; logs to /data/local/tmp/track_watch.log and sets `logcat -G 16M`. Old watcher counted `grep ' connected$'` with a SPACE, but `syncboss_input_tool --list` prints a TAB before "connected", so it never fired. Cold boot: both hands tracked about 17 s after the radio. Now in `rootdir/bringup/track_watch.sh` | IMAGE (test 39 image) + TREE |
+| 39 | Monado client lib renamed `libopenxr.monado.so` (Android namespace rule lib<name>.<company>.so) in /system/lib64, `/system/etc/public.libraries-monado.txt` = `libopenxr.monado.so`, active_runtime.json `library_path` = `libopenxr.monado.so` (files in `rootdir/bringup/monado/`). The old name `libopenxr_monado.so` made zygote abort | HAND (live) + TREE (config files) |
+| loop | Monado is now installed by `adb install -r` of a stable-key APK (cert sha256 502f410b..., keystore kept off the repo): `/system/priv-app/Monado/Monado.apk` + `lib/arm64/libmonado-service.so` + `/system/lib64/libopenxr.monado.so`. A plain in-place replace of the system APK leaves stale package state (icon crash). Drops 6 to 13, latest installed live: drop13 (APK b0256f6d..., service lib 91ebd6bc..., client lib 4763ea83...), drop11 flipped the picture upright (view rendered rotated 180 degrees because SF already applies ORIENTATION_180) | HAND (live installs) |
+| loop | q1posed: /dev/q1track is created by q1posed itself (mode 0755), poses 0644, haptics 0666 | HAND |
+| loop | Lock screen off: `locksettings set-disabled true`, `settings put secure lockscreen.disabled 1`, `settings put system screen_off_timeout 2147483647`, `svc power stayon true` (stay_on_while_plugged_in 7). Tree: `overlay/` sets config_disableLockscreenByDefault | HAND + TREE (overlay UNTESTED) |
+| loop | Betta r304 to r316 installed with `adb install -r` (debug key). Betta set as home live: `cmd package set-home-activity io.github.bubbagum88.betta/io.github.bubbagum88.questshell.HomeSlot` (revert `com.android.launcher3/.lineage.LineageLauncher`) | HAND |
+
+Not in the tree on purpose: Monado/Betta APKs and libs (hashes above), Meta binaries.
+Open: health HAL aborts every 5 s (needs the telemetry stub), calibrationserver.rc `shutdown delayed 5` parse error, ovrstub.log never created, SELinux still permissive.
