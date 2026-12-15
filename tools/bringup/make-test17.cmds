@@ -1,0 +1,12 @@
+rm /system/vendor/lib/libEGL_adreno.so
+symlink /system/vendor/lib/libEGL_adreno.so egl/libEGL_adreno.so
+ea_set -f /tmp/lbl /system/vendor/lib/libEGL_adreno.so security.selinux
+rm /system/vendor/lib/libGLESv2_adreno.so
+symlink /system/vendor/lib/libGLESv2_adreno.so egl/libGLESv2_adreno.so
+ea_set -f /tmp/lbl /system/vendor/lib/libGLESv2_adreno.so security.selinux
+rm /system/vendor/lib64/libEGL_adreno.so
+symlink /system/vendor/lib64/libEGL_adreno.so egl/libEGL_adreno.so
+ea_set -f /tmp/lbl /system/vendor/lib64/libEGL_adreno.so security.selinux
+rm /system/vendor/lib64/libGLESv2_adreno.so
+symlink /system/vendor/lib64/libGLESv2_adreno.so egl/libGLESv2_adreno.so
+ea_set -f /tmp/lbl /system/vendor/lib64/libGLESv2_adreno.so security.selinux

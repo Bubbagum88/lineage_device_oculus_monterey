@@ -1,0 +1,6 @@
+rm /system/lib64/libutils.so
+write @KIT@/test3/test15/aosp-libutils.so /system/lib64/libutils.so
+sif /system/lib64/libutils.so mode 0100644
+sif /system/lib64/libutils.so uid 0
+sif /system/lib64/libutils.so gid 0
+ea_set /system/lib64/libutils.so security.selinux "u:object_r:system_lib_file:s0\000"

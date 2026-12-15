@@ -1,0 +1,55 @@
+== Test 13b: buffer age + partial updates OFF, OpenGL (skiagl). Same crash. ==
+-- setup wizard process 13619, start to crash --
+11-21 00:20:39.728 13619 13619 I Zygote  : seccomp disabled by setenforce 0
+11-21 00:20:39.756 13619 13619 I eos.setupwizar: The ClassLoaderContext is a special shared library.
+11-21 00:20:39.780 13619 13619 D TelephonyManager: setDataEnabled: enabled=false
+11-21 00:20:39.815 13619 13619 I am_on_create_called: [0,org.lineageos.setupwizard.SetupWizardActivity,performCreate]
+11-21 00:20:39.819 13619 13656 D libEGL  : loaded /vendor/lib64/egl/libEGL_adreno.so
+11-21 00:20:39.819 13619 13619 W ActivityThread: handleWindowVisibility: no activity for token android.os.BinderProxy@da162da
+11-21 00:20:39.835 13619 13656 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_adreno.so
+11-21 00:20:39.835 13619 13619 I am_on_create_called: [0,org.lineageos.setupwizard.wizardmanager.WizardManager,performCreate]
+11-21 00:20:39.839 13619 13656 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_adreno.so
+11-21 00:20:39.843 13619 13619 W ActivityThread: handleWindowVisibility: no activity for token android.os.BinderProxy@3292401
+11-21 00:20:39.893 13619 13619 D Ringtone: Successfully created local player
+11-21 00:20:39.893 13619 13619 W Ringtone: Use of stream types is deprecated for operations other than volume control
+11-21 00:20:39.894 13619 13619 W Ringtone: See the documentation of setStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+11-21 00:20:39.897 13619 13619 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+11-21 00:20:39.897 13619 13619 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+11-21 00:20:39.897 13619 13619 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+11-21 00:20:39.897 13619 13619 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+11-21 00:20:39.912 13619 13619 D Ringtone: Successfully created local player
+11-21 00:20:39.912 13619 13619 I am_on_create_called: [0,org.lineageos.setupwizard.WelcomeActivity,performCreate]
+11-21 00:20:39.920 13619 13619 I am_on_start_called: [0,org.lineageos.setupwizard.WelcomeActivity,handleStartActivity]
+11-21 00:20:39.921 13619 13619 I am_on_resume_called: [0,org.lineageos.setupwizard.WelcomeActivity,RESUME_ACTIVITY]
+11-21 00:20:39.938 13619 13652 I AdrenoGLES-0: QUALCOMM build                   : feb9270, If5f0b160d1
+11-21 00:20:39.938 13619 13652 I AdrenoGLES-0: Build Date                       : 06/03/21
+11-21 00:20:39.938 13619 13652 I AdrenoGLES-0: OpenGL ES Shader Compiler Version: EV031.35.05.00
+11-21 00:20:39.938 13619 13652 I AdrenoGLES-0: Local Branch                     : 
+11-21 00:20:39.938 13619 13652 I AdrenoGLES-0: Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.8.4.R1.10.00.00.559.062
+11-21 00:20:39.938 13619 13652 I AdrenoGLES-0: Remote Branch                    : NONE
+11-21 00:20:39.938 13619 13652 I AdrenoGLES-0: Reconstruct Branch               : NOTHING
+11-21 00:20:39.938 13619 13652 I AdrenoGLES-0: Build Config                     : S L 8.0.12 AArch64
+11-21 00:20:39.938 13619 13652 I AdrenoGLES-0: Driver Path                      : /system/vendor/lib64/libGLESv2_adreno.so
+11-21 00:20:39.941 13619 13652 I AdrenoGLES-0: PFP: 0x005ff114, ME: 0x005ff066
+11-21 00:20:39.952 13619 13652 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x20 in tid 13652 (RenderThread), pid 13619 (eos.setupwizard)
+
+-- crash dump --
+11-21 00:20:40.000 13718 13718 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-21 00:20:40.000 13718 13718 F DEBUG   : LineageOS Version: '17.1-20261121-UNOFFICIAL-monterey'
+11-21 00:20:40.000 13718 13718 F DEBUG   : Build fingerprint: 'oculus/lineage_monterey/monterey:10/QQ3A.200805.001/eng.builder.20261121.001146:userdebug/test-keys'
+11-21 00:20:40.001 13718 13718 F DEBUG   : Revision: '0'
+11-21 00:20:40.001 13718 13718 F DEBUG   : ABI: 'arm64'
+11-21 00:20:40.002 13718 13718 F DEBUG   : Timestamp: 2026-11-21 00:20:39+0000
+11-21 00:20:40.002 13718 13718 F DEBUG   : pid: 13619, tid: 13652, name: RenderThread  >>> org.lineageos.setupwizard <<<
+11-21 00:20:40.002 13718 13718 F DEBUG   : uid: 1000
+11-21 00:20:40.002 13718 13718 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x20
+11-21 00:20:40.002 13718 13718 F DEBUG   : Cause: null pointer dereference
+11-21 00:20:40.002 13718 13718 F DEBUG   :     x0  0000000000000000  x1  0000000000000000  x2  0000000000000000  x3  0000000000000000
+11-21 00:20:40.002 13718 13718 F DEBUG   :     x4  0000000000000000  x5  0000000000000001  x6  0000000000000001  x7  0000000000000000
+11-21 00:20:40.002 13718 13718 F DEBUG   :     x8  0000000000000000  x9  bc7e82fc7470bf06  x10 0000000000000003  x11 0000000000000000
+11-21 00:20:40.002 13718 13718 F DEBUG   :     x12 0000000000000001  x13 0000000000000001  x14 0000007e85beb100  x15 0000000000000000
+11-21 00:20:40.002 13718 13718 F DEBUG   :     x16 0000007f16b6cab8  x17 0000007f167b676c  x18 0000007e2e7f8000  x19 0000000000000000
+11-21 00:20:40.002 13718 13718 F DEBUG   :     x20 0000007f165be7c8  x21 0000007e85aa7cd0  x22 0000007e85aa3f88  x23 0000007e86265a60
+11-21 00:20:40.003 13718 13718 F DEBUG   :     x24 0000007e85ab6000  x25 0000000000000000  x26 0000007e85aa3f68  x27 0000007e86266020
+11-21 00:20:40.003 13718 13718 F DEBUG   :     x28 0000000000000000  x29 0000007e86265770
+11-21 00:20:40.003 13718 13718 F DEBUG   :     sp  0000007e86265760  lr  0000007f167b657c  pc  0000007f167b677c

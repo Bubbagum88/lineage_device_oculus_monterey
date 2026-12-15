@@ -1,0 +1,6 @@
+rm /system/bin/lineage-ramdata.sh
+write @KIT@/test3/lineage-data.sh /system/bin/lineage-ramdata.sh
+sif /system/bin/lineage-ramdata.sh mode 0100755
+sif /system/bin/lineage-ramdata.sh uid 0
+sif /system/bin/lineage-ramdata.sh gid 2000
+ea_set /system/bin/lineage-ramdata.sh security.selinux "u:object_r:system_file:s0\000"

@@ -1,0 +1,125 @@
+== OpenGL UI crash (test 12, com.android.settings FallbackHome) ==
+11-21 00:10:47.634  1474  1474 I service_manager_stats: [100,22,13023]
+11-21 00:10:47.645   998  1029 I am_wtf  : [0,998,system_server,-1,TrustManagerService,EXTRA_USER_HANDLE missing or invalid, value=0]
+11-21 00:10:47.646   998  1029 I chatty  : uid=1000(system) ActivityManager expire 1 line
+11-21 00:10:47.652  1626  1626 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-21 00:10:47.652  1626  1626 F DEBUG   : LineageOS Version: '17.1-20261121-UNOFFICIAL-monterey'
+11-21 00:10:47.652  1626  1626 F DEBUG   : Build fingerprint: 'oculus/lineage_monterey/monterey:10/QQ3A.200805.001/eng.builder.20261121.001146:userdebug/test-keys'
+11-21 00:10:47.652  1626  1626 F DEBUG   : Revision: '0'
+11-21 00:10:47.652  1626  1626 F DEBUG   : ABI: 'arm64'
+11-21 00:10:47.652  1626  1626 F DEBUG   : Timestamp: 2026-11-21 00:10:47+0000
+11-21 00:10:47.652  1626  1626 F DEBUG   : pid: 1551, tid: 1586, name: RenderThread  >>> com.android.settings <<<
+11-21 00:10:47.652  1626  1626 F DEBUG   : uid: 1000
+11-21 00:10:47.652  1626  1626 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x20
+11-21 00:10:47.652  1626  1626 F DEBUG   : Cause: null pointer dereference
+11-21 00:10:47.652  1626  1626 F DEBUG   :     x0  0000000000000000  x1  0000000000000000  x2  0000000000000000  x3  0000007c5c4c6188
+11-21 00:10:47.652  1626  1626 F DEBUG   :     x4  0000000000000001  x5  0000007c5c4c9ed0  x6  0000007c5cac98e0  x7  0000007ceb9ac7c8
+11-21 00:10:47.652  1626  1626 F DEBUG   :     x8  0000000000000000  x9  35ec528554c6b58b  x10 0000007c5c468600  x11 0000007ceb97f000
+11-21 00:10:47.652  1626  1626 F DEBUG   :     x12 0000000000000000  x13 0000000000000000  x14 00000000ffffffff  x15 0000000000000018
+11-21 00:10:47.652  1626  1626 F DEBUG   :     x16 0000007cebf5aab8  x17 0000007cebba476c  x18 0000007bffc6a000  x19 0000000000000000
+11-21 00:10:47.652  1626  1626 F DEBUG   :     x20 0000007ceb9ac7c8  x21 0000007c5c4c9ed0  x22 0000007c5c4c6188  x23 0000007c5cac9a60
+11-21 00:10:47.652  1626  1626 F DEBUG   :     x24 0000007c5c489380  x25 0000000000000001  x26 0000007c5c4c6168  x27 0000007c5caca020
+11-21 00:10:47.652  1626  1626 F DEBUG   :     x28 0000000000000000  x29 0000007c5cac9770
+11-21 00:10:47.652  1626  1626 F DEBUG   :     sp  0000007c5cac9760  lr  0000007cebba457c  pc  0000007cebba477c
+11-21 00:10:47.682  1626  1626 F DEBUG   : 
+11-21 00:10:47.682  1626  1626 F DEBUG   : backtrace:
+11-21 00:10:47.682  1626  1626 F DEBUG   :       #00 pc 000000000028677c  /system/lib64/libhwui.so (SkSurface::getCanvas()+16) (BuildId: 2b8f2adf60539b9614ad937aed0f3863)
+11-21 00:10:47.682  1626  1626 F DEBUG   :       #01 pc 0000000000286578  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::SkiaPipeline::tryCapture(SkSurface*)+48) (BuildId: 2b8f2adf60539b9614ad937aed0f3863)
+11-21 00:10:47.682  1626  1626 F DEBUG   :       #02 pc 000000000028627c  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::SkiaPipeline::renderFrame(android::uirenderer::LayerUpdateQueue const&, SkRect const&, std::__1::vector<android::sp<android::uirenderer::RenderNode>, std::__1::allocator<android::sp<android::uirenderer::RenderNode>>> const&, bool, android::uirenderer::Rect const&, sk_sp<SkSurface>, SkMatrix const&)+120) (BuildId: 2b8f2adf60539b9614ad937aed0f3863)
+11-21 00:10:47.682  1626  1626 F DEBUG   :       #03 pc 000000000028603c  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::SkiaOpenGLPipeline::draw(android::uirenderer::renderthread::Frame const&, SkRect const&, SkRect const&, android::uirenderer::LightGeometry const&, android::uirenderer::LayerUpdateQueue*, android::uirenderer::Rect const&, bool, android::uirenderer::LightInfo const&, std::__1::vector<android::sp<android::uirenderer::RenderNode>, std::__1::allocator<android::sp<android::uirenderer::RenderNode>>> const&, android::uirenderer::FrameInfoVisualizer*)+740) (BuildId: 2b8f2adf60539b9614ad937aed0f3863)
+11-21 00:10:47.682  1626  1626 F DEBUG   :       #04 pc 00000000002d8d7c  /system/lib64/libhwui.so (android::uirenderer::renderthread::CanvasContext::draw()+248) (BuildId: 2b8f2adf60539b9614ad937aed0f3863)
+11-21 00:10:47.682  1626  1626 F DEBUG   :       #05 pc 00000000002d7f30  /system/lib64/libhwui.so (_ZNSt3__110__function6__funcIZN7android10uirenderer12renderthread13DrawFrameTask11postAndWaitEvE3$_0NS_9allocatorIS6_EEFvvEEclEv$c303f2d2360db58ed70a2d0ac7ed911b+216) (BuildId: 2b8f2adf60539b9614ad937aed0f3863)
+11-21 00:10:47.682  1626  1626 F DEBUG   :       #06 pc 00000000002e8698  /system/lib64/libhwui.so (android::uirenderer::WorkQueue::process()+228) (BuildId: 2b8f2adf60539b9614ad937aed0f3863)
+11-21 00:10:47.682  1626  1626 F DEBUG   :       #07 pc 00000000002e83cc  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderThread::threadLoop()+80) (BuildId: 2b8f2adf60539b9614ad937aed0f3863)
+11-21 00:10:47.683  1626  1626 F DEBUG   :       #08 pc 0000000000013ca4  /system/lib64/libutils.so (android::String16::insert(unsigned long, char16_t const*, unsigned long)+304) (BuildId: 530331e2d0355cfb12e8a18694c240e7)
+11-21 00:10:47.683  1626  1626 F DEBUG   :       #09 pc 00000000000e2320  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+36) (BuildId: 17db0765cecb9258845d33f214014b33)
+11-21 00:10:47.683  1626  1626 F DEBUG   :       #10 pc 0000000000083a34  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 17db0765cecb9258845d33f214014b33)
+11-21 00:10:47.706   998  1099 I commit_sys_config_file: [settings-2-0,2]
+11-21 00:10:47.709  1626  1626 I chatty  : uid=1000(system) crash_dump64 expire 9 lines
+11-21 00:10:47.723   998  1028 I commit_sys_config_file: [package-perms-0,2]
+11-21 00:10:47.818   998  1099 I commit_sys_config_file: [settings-0-0,2]
+01-01 01:42:09.983     0     0 D logd    : logdr: UID=1000 GID=1000 PID=1626 n tail=50 logMask=1 pid=1551 start=0ns timeout=0ns
+01-01 01:42:10.118     0     0 D logd    : logdr: UID=1000 GID=1000 PID=1626 n tail=0 logMask=8 pid=1551 start=0ns timeout=0ns
+
+== Vulkan UI crash (test 13, debug.hwui.renderer=skiavk) ==
+11-21 00:12:03.615  1008  1563 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=org.lineageos.setupwizard/.SetupWizardActivity} from uid 0
+11-21 00:12:03.615  1008  1563 I wm_task_created: [108,0]
+11-21 00:12:03.616  1008  1563 I wm_task_moved: [108,0,2147483647]
+11-21 00:12:03.616  1008  1563 I am_create_task: [0,108]
+11-21 00:12:03.616  1008  1563 I am_create_activity: [0,29635710,108,org.lineageos.setupwizard/.SetupWizardActivity,android.intent.action.MAIN,NULL,NULL,276824320]
+11-21 00:12:03.616  1008  1563 I wm_task_moved: [108,0,2147483647]
+11-21 00:12:03.617 18266 18266 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-21 00:12:03.617 18266 18266 F DEBUG   : LineageOS Version: '17.1-20261121-UNOFFICIAL-monterey'
+11-21 00:12:03.617 18266 18266 F DEBUG   : Build fingerprint: 'oculus/lineage_monterey/monterey:10/QQ3A.200805.001/eng.builder.20261121.001146:userdebug/test-keys'
+11-21 00:12:03.617 18266 18266 F DEBUG   : Revision: '0'
+11-21 00:12:03.617 18266 18266 F DEBUG   : ABI: 'arm64'
+11-21 00:12:03.617 18266 18266 F DEBUG   : Timestamp: 2026-11-21 00:12:03+0000
+11-21 00:12:03.617 18266 18266 F DEBUG   : pid: 18055, tid: 18121, name: RenderThread  >>> com.android.systemui <<<
+11-21 00:12:03.617 18266 18266 F DEBUG   : uid: 10105
+11-21 00:12:03.617 18266 18266 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+11-21 00:12:03.617 18266 18266 F DEBUG   : Abort message: 'Assertion failed: err < 0'
+11-21 00:12:03.618 18266 18266 F DEBUG   :     x0  0000000000000000  x1  00000000000046c9  x2  0000000000000006  x3  0000007e2089ff50
+11-21 00:12:03.618 18266 18266 F DEBUG   :     x4  feff71647164636d  x5  feff71647164636d  x6  feff71647164636d  x7  7f7f7f7f7f7f7f7f
+11-21 00:12:03.618 18266 18266 F DEBUG   :     x8  00000000000000f0  x9  bc7e82fc7470bf06  x10 0000000000000001  x11 0000000000000000
+11-21 00:12:03.618 18266 18266 F DEBUG   :     x12 fffffff0fffffbdf  x13 000000000000001a  x14 0000000000000004  x15 ffffffffffffffff
+11-21 00:12:03.618 18266 18266 F DEBUG   :     x16 0000007f1610d8c0  x17 0000007f160eb340  x18 0000007e1ec32000  x19 0000000000004687
+11-21 00:12:03.618 18266 18266 F DEBUG   :     x20 00000000000046c9  x21 00000000ffffffff  x22 0000007e85ab6f2c  x23 0000007f1659f3e1
+11-21 00:12:03.618 18266 18266 F DEBUG   :     x24 0000007f165a5a96  x25 0000000000000001  x26 0000000000401000  x27 0000007e85ab6f2c
+11-21 00:12:03.618 18266 18266 F DEBUG   :     x28 0000000000000001  x29 0000007e2089fff0
+11-21 00:12:03.618 18266 18266 F DEBUG   :     sp  0000007e2089ff30  lr  0000007f1609eecc  pc  0000007f1609eef8
+11-21 00:12:03.625 18228 18228 I PhoneFactory: defaultSmsApplication: com.android.messaging
+11-21 00:12:03.626 18228 18228 I PhoneFactory: Creating SubInfoRecordUpdater 
+11-21 00:12:03.626   744   744 D Zygote  : Forked child process 18273
+11-21 00:12:03.629 18228 18228 I TelephonyComponentFactory: makeSubscriptionInfoUpdater
+11-21 00:12:03.629 18228 18228 D SubscriptionInfoUpdater: Constructor invoked
+11-21 00:12:03.630  1008  1040 I am_proc_start: [0,18273,1000,org.lineageos.setupwizard,top-activity,{org.lineageos.setupwizard/org.lineageos.setupwizard.SetupWizardActivity}]
+11-21 00:12:03.630  1008  1040 I ActivityManager: Start proc 18273:org.lineageos.setupwizard/1000 for top-activity {org.lineageos.setupwizard/org.lineageos.setupwizard.SetupWizardActivity}
+11-21 00:12:03.631 18273 18273 I Zygote  : seccomp disabled by setenforce 0
+11-21 00:12:03.631 18228 18228 E SystemConfig: SystemConfig is being accessed by a process other than system_server.
+11-21 00:12:03.632  1008  1039 I am_wtf  : [0,18228,com.android.phone,684211789,SystemConfig,SystemConfig is being accessed by a process other than system_server.]
+11-21 00:12:03.640  1008  1563 I am_proc_bound: [0,18273,org.lineageos.setupwizard]
+11-21 00:12:03.640 18228 18228 W SystemConfig: Permissions library file /vendor/etc/permissions/android.hardware.wifi.xml cannot be read
+11-21 00:12:03.641 18228 18228 W SystemConfig: Permissions library file /vendor/etc/permissions/android.hardware.usb.host.xml cannot be read
+11-21 00:12:03.641 18228 18228 W SystemConfig: Permissions library file /vendor/etc/permissions/android.hardware.vulkan.version.xml cannot be read
+11-21 00:12:03.641 18228 18228 W SystemConfig: Permissions library file /vendor/etc/permissions/android.hardware.wifi.direct.xml cannot be read
+11-21 00:12:03.641 18228 18228 W SystemConfig: Permissions library file /vendor/etc/permissions/android.hardware.vulkan.compute.xml cannot be read
+11-21 00:12:03.642 18228 18228 W SystemConfig: Permissions library file /vendor/etc/permissions/android.hardware.audio.pro.xml cannot be read
+11-21 00:12:03.642 18228 18228 W SystemConfig: Permissions library file /vendor/etc/permissions/android.hardware.bluetooth_le.xml cannot be read
+11-21 00:12:03.642 18228 18228 W SystemConfig: Permissions library file /vendor/etc/permissions/android.hardware.bluetooth.xml cannot be read
+11-21 00:12:03.642 18228 18228 W SystemConfig: Permissions library file /vendor/etc/permissions/android.hardware.opengles.aep.xml cannot be read
+11-21 00:12:03.642 18228 18228 W SystemConfig: Permissions library file /vendor/etc/permissions/android.software.sip.voip.xml cannot be read
+11-21 00:12:03.642  1008  1563 I am_restart_activity: [0,29635710,108,org.lineageos.setupwizard/.SetupWizardActivity]
+11-21 00:12:03.643 18228 18228 W SystemConfig: Permissions library file /vendor/etc/permissions/android.hardware.vulkan.level.xml cannot be read
+11-21 00:12:03.643 18228 18228 W SystemConfig: Permissions library file /vendor/etc/permissions/android.hardware.audio.low_latency.xml cannot be read
+11-21 00:12:03.643  1008  1563 I am_set_resumed_activity: [0,org.lineageos.setupwizard/.SetupWizardActivity,minimalResumeActivityLocked]
+11-21 00:12:03.647 18228 18228 W SystemConfig: No directory /product_services/etc/sysconfig, skipping
+11-21 00:12:03.647 18228 18228 W SystemConfig: No directory /product_services/etc/permissions, skipping
+11-21 00:12:03.647 18228 18228 I PhoneFactory: IMS is not supported on this device, skipping ImsResolver.
+11-21 00:12:03.648  1008  1687 D TelephonyRegistry: listen oscl: mHasNotifySubscriptionInfoChangedOccurred==false no callback
+11-21 00:12:03.649 18228 18228 I TelephonyComponentFactory: makePhoneSwitcher
+11-21 00:12:03.649  1008  1563 D TelephonyRegistry: listen oscl: mHasNotifySubscriptionInfoChangedOccurred==false no callback
+11-21 00:12:03.650 18228 18228 D PhoneSwitcherNetworkRequstListener: Registering NetworkFactory
+11-21 00:12:03.650  1008  1175 D ConnectivityService: Got NetworkFactory Messenger for PhoneSwitcherNetworkRequstListener
+11-21 00:12:03.650 18228 18228 D PhoneSwitcher: PhoneSwitcher started
+11-21 00:12:03.650 18228 18228 D ProxyController: Constructor - Enter
+11-21 00:12:03.651 18266 18266 F DEBUG   : 
+11-21 00:12:03.651 18266 18266 F DEBUG   : backtrace:
+11-21 00:12:03.651 18266 18266 F DEBUG   :       #00 pc 0000000000081ef8  /apex/com.android.runtime/lib64/bionic/libc.so (abort+160) (BuildId: 17db0765cecb9258845d33f214014b33)
+11-21 00:12:03.651 18266 18266 F DEBUG   :       #01 pc 0000000000007c70  /system/lib64/liblog.so (android_logger_get_prune_list+28) (BuildId: 3a29e8aee8a256b77778ff86a749bcb3)
+11-21 00:12:03.651 18266 18266 F DEBUG   :       #02 pc 0000000000007b68  /system/lib64/liblog.so (android_logger_get_log_version+116) (BuildId: 3a29e8aee8a256b77778ff86a749bcb3)
+11-21 00:12:03.651 18266 18266 F DEBUG   :       #03 pc 0000000000387440  /system/lib64/libhwui.so (android::uirenderer::renderthread::VulkanManager::setupDevice(GrVkExtensions&, VkPhysicalDeviceFeatures2&)+1024) (BuildId: 2b8f2adf60539b9614ad937aed0f3863)
+11-21 00:12:03.651 18228 18228 D ProxyController: clearTransaction
+11-21 00:12:03.651 18266 18266 F DEBUG   :       #04 pc 0000000000388054  /system/lib64/libhwui.so (android::uirenderer::renderthread::VulkanManager::initialize()+136) (BuildId: 2b8f2adf60539b9614ad937aed0f3863)
+11-21 00:12:03.651 18228 18228 D ProxyController: clearTransaction: phoneId=0 status=IDLE
+11-21 00:12:03.651 18266 18266 F DEBUG   :       #05 pc 0000000000381d8c  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderThread::requireVkContext()+76) (BuildId: 2b8f2adf60539b9614ad937aed0f3863)
+11-21 00:12:03.652 18266 18266 F DEBUG   :       #06 pc 0000000000381f38  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::SkiaVulkanPipeline::setSurface(ANativeWindow*, android::uirenderer::renderthread::SwapBehavior, android::uirenderer::renderthread::ColorMode, unsigned int)+96) (BuildId: 2b8f2adf60539b9614ad937aed0f3863)
+11-21 00:12:03.652 18228 18228 D ProxyController: Constructor - Exit
+11-21 00:12:03.652 18266 18266 F DEBUG   :       #07 pc 0000000000330cd0  /system/lib64/libhwui.so (android::uirenderer::renderthread::CanvasContext::setSurface(android::sp<android::Surface>&&, bool)+228) (BuildId: 2b8f2adf60539b9614ad937aed0f3863)
+11-21 00:12:03.652 18266 18266 F DEBUG   :       #08 pc 00000000002e8698  /system/lib64/libhwui.so (android::uirenderer::WorkQueue::process()+228) (BuildId: 2b8f2adf60539b9614ad937aed0f3863)
+11-21 00:12:03.652 18266 18266 F DEBUG   :       #09 pc 00000000002e83cc  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderThread::threadLoop()+80) (BuildId: 2b8f2adf60539b9614ad937aed0f3863)
+11-21 00:12:03.652 18266 18266 F DEBUG   :       #10 pc 0000000000013ca4  /system/lib64/libutils.so (android::String16::insert(unsigned long, char16_t const*, unsigned long)+304) (BuildId: 530331e2d0355cfb12e8a18694c240e7)
+11-21 00:12:03.652 18266 18266 F DEBUG   :       #11 pc 00000000000e2320  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+36) (BuildId: 17db0765cecb9258845d33f214014b33)
+11-21 00:12:03.652 18266 18266 F DEBUG   :       #12 pc 0000000000083a34  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 17db0765cecb9258845d33f214014b33)
+11-21 00:12:03.654 18228 18228 D TelephonyNetworkFactory[0]: Registering NetworkFactory
+11-21 00:12:03.654  1008  1175 D ConnectivityService: Got NetworkFactory Messenger for TelephonyNetworkFactory[0]
+11-21 00:12:03.654 18228 18228 D TelephonyComponentFactory: makeExtTelephonyClasses

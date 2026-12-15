@@ -1,0 +1,135 @@
+write @KIT@/test3/test22/trackingservice /system/bin/trackingservice
+sif /system/bin/trackingservice mode 0100755
+sif /system/bin/trackingservice uid 0
+sif /system/bin/trackingservice gid 2000
+ea_set /system/bin/trackingservice security.selinux "u:object_r:system_file:s0\000"
+write @KIT@/test3/test22/trackingservice.rc /system/etc/init/trackingservice.rc
+sif /system/etc/init/trackingservice.rc mode 0100644
+sif /system/etc/init/trackingservice.rc uid 0
+sif /system/etc/init/trackingservice.rc gid 0
+ea_set /system/etc/init/trackingservice.rc security.selinux "u:object_r:system_file:s0\000"
+write @KIT@/test3/test22/lib64/libcalibrationstore.so /system/lib64/libcalibrationstore.so
+sif /system/lib64/libcalibrationstore.so mode 0100644
+sif /system/lib64/libcalibrationstore.so uid 0
+sif /system/lib64/libcalibrationstore.so gid 0
+ea_set /system/lib64/libcalibrationstore.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libcameramuxmodemonitor.so /system/lib64/libcameramuxmodemonitor.so
+sif /system/lib64/libcameramuxmodemonitor.so mode 0100644
+sif /system/lib64/libcameramuxmodemonitor.so uid 0
+sif /system/lib64/libcameramuxmodemonitor.so gid 0
+ea_set /system/lib64/libcameramuxmodemonitor.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libdeviceid.so /system/lib64/libdeviceid.so
+sif /system/lib64/libdeviceid.so mode 0100644
+sif /system/lib64/libdeviceid.so uid 0
+sif /system/lib64/libdeviceid.so gid 0
+ea_set /system/lib64/libdeviceid.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libeventflaghelper.so /system/lib64/libeventflaghelper.so
+sif /system/lib64/libeventflaghelper.so mode 0100644
+sif /system/lib64/libeventflaghelper.so uid 0
+sif /system/lib64/libeventflaghelper.so gid 0
+ea_set /system/lib64/libeventflaghelper.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libgammacorrection.so /system/lib64/libgammacorrection.so
+sif /system/lib64/libgammacorrection.so mode 0100644
+sif /system/lib64/libgammacorrection.so uid 0
+sif /system/lib64/libgammacorrection.so gid 0
+ea_set /system/lib64/libgammacorrection.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libgatekeeperclient.so /system/lib64/libgatekeeperclient.so
+sif /system/lib64/libgatekeeperclient.so mode 0100644
+sif /system/lib64/libgatekeeperclient.so uid 0
+sif /system/lib64/libgatekeeperclient.so gid 0
+ea_set /system/lib64/libgatekeeperclient.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libimagebuffer.so /system/lib64/libimagebuffer.so
+sif /system/lib64/libimagebuffer.so mode 0100644
+sif /system/lib64/libimagebuffer.so uid 0
+sif /system/lib64/libimagebuffer.so gid 0
+ea_set /system/lib64/libimagebuffer.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libinputsettingsservice.so /system/lib64/libinputsettingsservice.so
+sif /system/lib64/libinputsettingsservice.so mode 0100644
+sif /system/lib64/libinputsettingsservice.so uid 0
+sif /system/lib64/libinputsettingsservice.so gid 0
+ea_set /system/lib64/libinputsettingsservice.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libnotificationproxyclient.so /system/lib64/libnotificationproxyclient.so
+sif /system/lib64/libnotificationproxyclient.so mode 0100644
+sif /system/lib64/libnotificationproxyclient.so uid 0
+sif /system/lib64/libnotificationproxyclient.so gid 0
+ea_set /system/lib64/libnotificationproxyclient.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libosutils.so /system/lib64/libosutils.so
+sif /system/lib64/libosutils.so mode 0100644
+sif /system/lib64/libosutils.so uid 0
+sif /system/lib64/libosutils.so gid 0
+ea_set /system/lib64/libosutils.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libpermission.so /system/lib64/libpermission.so
+sif /system/lib64/libpermission.so mode 0100644
+sif /system/lib64/libpermission.so uid 0
+sif /system/lib64/libpermission.so gid 0
+ea_set /system/lib64/libpermission.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libremoteservice.so /system/lib64/libremoteservice.so
+sif /system/lib64/libremoteservice.so mode 0100644
+sif /system/lib64/libremoteservice.so uid 0
+sif /system/lib64/libremoteservice.so gid 0
+ea_set /system/lib64/libremoteservice.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libsensorclientutils.so /system/lib64/libsensorclientutils.so
+sif /system/lib64/libsensorclientutils.so mode 0100644
+sif /system/lib64/libsensorclientutils.so uid 0
+sif /system/lib64/libsensorclientutils.so gid 0
+ea_set /system/lib64/libsensorclientutils.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libtelemetry.so /system/lib64/libtelemetry.so
+sif /system/lib64/libtelemetry.so mode 0100644
+sif /system/lib64/libtelemetry.so uid 0
+sif /system/lib64/libtelemetry.so gid 0
+ea_set /system/lib64/libtelemetry.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libtrackingengines.so /system/lib64/libtrackingengines.so
+sif /system/lib64/libtrackingengines.so mode 0100644
+sif /system/lib64/libtrackingengines.so uid 0
+sif /system/lib64/libtrackingengines.so gid 0
+ea_set /system/lib64/libtrackingengines.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libtrackinginjection-service.so /system/lib64/libtrackinginjection-service.so
+sif /system/lib64/libtrackinginjection-service.so mode 0100644
+sif /system/lib64/libtrackinginjection-service.so uid 0
+sif /system/lib64/libtrackinginjection-service.so gid 0
+ea_set /system/lib64/libtrackinginjection-service.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libtrackingutils.so /system/lib64/libtrackingutils.so
+sif /system/lib64/libtrackingutils.so mode 0100644
+sif /system/lib64/libtrackingutils.so uid 0
+sif /system/lib64/libtrackingutils.so gid 0
+ea_set /system/lib64/libtrackingutils.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libvrsensors-hidlwrapper.so /system/lib64/libvrsensors-hidlwrapper.so
+sif /system/lib64/libvrsensors-hidlwrapper.so mode 0100644
+sif /system/lib64/libvrsensors-hidlwrapper.so uid 0
+sif /system/lib64/libvrsensors-hidlwrapper.so gid 0
+ea_set /system/lib64/libvrsensors-hidlwrapper.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libvrsensors-utils.so /system/lib64/libvrsensors-utils.so
+sif /system/lib64/libvrsensors-utils.so mode 0100644
+sif /system/lib64/libvrsensors-utils.so uid 0
+sif /system/lib64/libvrsensors-utils.so gid 0
+ea_set /system/lib64/libvrsensors-utils.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libwakelock.so /system/lib64/libwakelock.so
+sif /system/lib64/libwakelock.so mode 0100644
+sif /system/lib64/libwakelock.so uid 0
+sif /system/lib64/libwakelock.so gid 0
+ea_set /system/lib64/libwakelock.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/vendor.oculus.hardware.graphics.composer@1.0.so /system/lib64/vendor.oculus.hardware.graphics.composer@1.0.so
+sif /system/lib64/vendor.oculus.hardware.graphics.composer@1.0.so mode 0100644
+sif /system/lib64/vendor.oculus.hardware.graphics.composer@1.0.so uid 0
+sif /system/lib64/vendor.oculus.hardware.graphics.composer@1.0.so gid 0
+ea_set /system/lib64/vendor.oculus.hardware.graphics.composer@1.0.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/vendor.oculus.hardware.graphics.composer@1.1.so /system/lib64/vendor.oculus.hardware.graphics.composer@1.1.so
+sif /system/lib64/vendor.oculus.hardware.graphics.composer@1.1.so mode 0100644
+sif /system/lib64/vendor.oculus.hardware.graphics.composer@1.1.so uid 0
+sif /system/lib64/vendor.oculus.hardware.graphics.composer@1.1.so gid 0
+ea_set /system/lib64/vendor.oculus.hardware.graphics.composer@1.1.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/vendor.oculus.hardware.sensors@1.0.so /system/lib64/vendor.oculus.hardware.sensors@1.0.so
+sif /system/lib64/vendor.oculus.hardware.sensors@1.0.so mode 0100644
+sif /system/lib64/vendor.oculus.hardware.sensors@1.0.so uid 0
+sif /system/lib64/vendor.oculus.hardware.sensors@1.0.so gid 0
+ea_set /system/lib64/vendor.oculus.hardware.sensors@1.0.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/vendor.oculus.hardware.sensors_java@1.0.so /system/lib64/vendor.oculus.hardware.sensors_java@1.0.so
+sif /system/lib64/vendor.oculus.hardware.sensors_java@1.0.so mode 0100644
+sif /system/lib64/vendor.oculus.hardware.sensors_java@1.0.so uid 0
+sif /system/lib64/vendor.oculus.hardware.sensors_java@1.0.so gid 0
+ea_set /system/lib64/vendor.oculus.hardware.sensors_java@1.0.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/vendor.oculus.hardware.telemetry@1.0.so /system/lib64/vendor.oculus.hardware.telemetry@1.0.so
+sif /system/lib64/vendor.oculus.hardware.telemetry@1.0.so mode 0100644
+sif /system/lib64/vendor.oculus.hardware.telemetry@1.0.so uid 0
+sif /system/lib64/vendor.oculus.hardware.telemetry@1.0.so gid 0
+ea_set /system/lib64/vendor.oculus.hardware.telemetry@1.0.so security.selinux "u:object_r:system_lib_file:s0\000"

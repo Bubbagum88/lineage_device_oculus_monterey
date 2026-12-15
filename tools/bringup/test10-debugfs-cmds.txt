@@ -1,0 +1,187 @@
+mkdir /system/vendor/rfs
+sif /system/vendor/rfs mode 0400755
+sif /system/vendor/rfs uid 0
+sif /system/vendor/rfs gid 2000
+ea_set /system/vendor/rfs security.selinux "u:object_r:vendor_file:s0\000"
+mkdir /system/vendor/rfs/msm
+sif /system/vendor/rfs/msm mode 0400755
+sif /system/vendor/rfs/msm uid 0
+sif /system/vendor/rfs/msm gid 2000
+ea_set /system/vendor/rfs/msm security.selinux "u:object_r:vendor_file:s0\000"
+mkdir /system/vendor/rfs/msm/adsp
+sif /system/vendor/rfs/msm/adsp mode 0400755
+sif /system/vendor/rfs/msm/adsp uid 0
+sif /system/vendor/rfs/msm/adsp gid 2000
+ea_set /system/vendor/rfs/msm/adsp security.selinux "u:object_r:vendor_file:s0\000"
+mkdir /system/vendor/rfs/msm/adsp/readonly
+sif /system/vendor/rfs/msm/adsp/readonly mode 0400755
+sif /system/vendor/rfs/msm/adsp/readonly uid 0
+sif /system/vendor/rfs/msm/adsp/readonly gid 2000
+ea_set /system/vendor/rfs/msm/adsp/readonly security.selinux "u:object_r:vendor_file:s0\000"
+mkdir /system/vendor/rfs/msm/adsp/readonly/vendor
+sif /system/vendor/rfs/msm/adsp/readonly/vendor mode 0400755
+sif /system/vendor/rfs/msm/adsp/readonly/vendor uid 0
+sif /system/vendor/rfs/msm/adsp/readonly/vendor gid 2000
+ea_set /system/vendor/rfs/msm/adsp/readonly/vendor security.selinux "u:object_r:vendor_file:s0\000"
+mkdir /system/vendor/rfs/msm/mpss
+sif /system/vendor/rfs/msm/mpss mode 0400755
+sif /system/vendor/rfs/msm/mpss uid 0
+sif /system/vendor/rfs/msm/mpss gid 2000
+ea_set /system/vendor/rfs/msm/mpss security.selinux "u:object_r:vendor_file:s0\000"
+mkdir /system/vendor/rfs/msm/mpss/readonly
+sif /system/vendor/rfs/msm/mpss/readonly mode 0400755
+sif /system/vendor/rfs/msm/mpss/readonly uid 0
+sif /system/vendor/rfs/msm/mpss/readonly gid 2000
+ea_set /system/vendor/rfs/msm/mpss/readonly security.selinux "u:object_r:vendor_file:s0\000"
+mkdir /system/vendor/rfs/msm/mpss/readonly/vendor
+sif /system/vendor/rfs/msm/mpss/readonly/vendor mode 0400755
+sif /system/vendor/rfs/msm/mpss/readonly/vendor uid 0
+sif /system/vendor/rfs/msm/mpss/readonly/vendor gid 2000
+ea_set /system/vendor/rfs/msm/mpss/readonly/vendor security.selinux "u:object_r:vendor_file:s0\000"
+write @KIT@/test3/meta-files/etc__permissions__android.hardware.audio.low_latency.xml /system/vendor/etc/permissions/android.hardware.audio.low_latency.xml
+sif /system/vendor/etc/permissions/android.hardware.audio.low_latency.xml mode 01000644
+sif /system/vendor/etc/permissions/android.hardware.audio.low_latency.xml uid 0
+sif /system/vendor/etc/permissions/android.hardware.audio.low_latency.xml gid 0
+ea_set /system/vendor/etc/permissions/android.hardware.audio.low_latency.xml security.selinux "u:object_r:vendor_configs_file:s0\000"
+write @KIT@/test3/meta-files/etc__permissions__android.hardware.audio.pro.xml /system/vendor/etc/permissions/android.hardware.audio.pro.xml
+sif /system/vendor/etc/permissions/android.hardware.audio.pro.xml mode 01000644
+sif /system/vendor/etc/permissions/android.hardware.audio.pro.xml uid 0
+sif /system/vendor/etc/permissions/android.hardware.audio.pro.xml gid 0
+ea_set /system/vendor/etc/permissions/android.hardware.audio.pro.xml security.selinux "u:object_r:vendor_configs_file:s0\000"
+write @KIT@/test3/meta-files/etc__permissions__android.hardware.bluetooth.xml /system/vendor/etc/permissions/android.hardware.bluetooth.xml
+sif /system/vendor/etc/permissions/android.hardware.bluetooth.xml mode 01000644
+sif /system/vendor/etc/permissions/android.hardware.bluetooth.xml uid 0
+sif /system/vendor/etc/permissions/android.hardware.bluetooth.xml gid 0
+ea_set /system/vendor/etc/permissions/android.hardware.bluetooth.xml security.selinux "u:object_r:vendor_configs_file:s0\000"
+write @KIT@/test3/meta-files/etc__permissions__android.hardware.bluetooth_le.xml /system/vendor/etc/permissions/android.hardware.bluetooth_le.xml
+sif /system/vendor/etc/permissions/android.hardware.bluetooth_le.xml mode 01000644
+sif /system/vendor/etc/permissions/android.hardware.bluetooth_le.xml uid 0
+sif /system/vendor/etc/permissions/android.hardware.bluetooth_le.xml gid 0
+ea_set /system/vendor/etc/permissions/android.hardware.bluetooth_le.xml security.selinux "u:object_r:vendor_configs_file:s0\000"
+write @KIT@/test3/meta-files/etc__permissions__android.hardware.opengles.aep.xml /system/vendor/etc/permissions/android.hardware.opengles.aep.xml
+sif /system/vendor/etc/permissions/android.hardware.opengles.aep.xml mode 01000644
+sif /system/vendor/etc/permissions/android.hardware.opengles.aep.xml uid 0
+sif /system/vendor/etc/permissions/android.hardware.opengles.aep.xml gid 0
+ea_set /system/vendor/etc/permissions/android.hardware.opengles.aep.xml security.selinux "u:object_r:vendor_configs_file:s0\000"
+write @KIT@/test3/meta-files/etc__permissions__android.hardware.usb.host.xml /system/vendor/etc/permissions/android.hardware.usb.host.xml
+sif /system/vendor/etc/permissions/android.hardware.usb.host.xml mode 01000644
+sif /system/vendor/etc/permissions/android.hardware.usb.host.xml uid 0
+sif /system/vendor/etc/permissions/android.hardware.usb.host.xml gid 0
+ea_set /system/vendor/etc/permissions/android.hardware.usb.host.xml security.selinux "u:object_r:vendor_configs_file:s0\000"
+write @KIT@/test3/meta-files/etc__permissions__android.hardware.vulkan.compute.xml /system/vendor/etc/permissions/android.hardware.vulkan.compute.xml
+sif /system/vendor/etc/permissions/android.hardware.vulkan.compute.xml mode 01000644
+sif /system/vendor/etc/permissions/android.hardware.vulkan.compute.xml uid 0
+sif /system/vendor/etc/permissions/android.hardware.vulkan.compute.xml gid 0
+ea_set /system/vendor/etc/permissions/android.hardware.vulkan.compute.xml security.selinux "u:object_r:vendor_configs_file:s0\000"
+write @KIT@/test3/meta-files/etc__permissions__android.hardware.vulkan.level.xml /system/vendor/etc/permissions/android.hardware.vulkan.level.xml
+sif /system/vendor/etc/permissions/android.hardware.vulkan.level.xml mode 01000644
+sif /system/vendor/etc/permissions/android.hardware.vulkan.level.xml uid 0
+sif /system/vendor/etc/permissions/android.hardware.vulkan.level.xml gid 0
+ea_set /system/vendor/etc/permissions/android.hardware.vulkan.level.xml security.selinux "u:object_r:vendor_configs_file:s0\000"
+write @KIT@/test3/meta-files/etc__permissions__android.hardware.vulkan.version.xml /system/vendor/etc/permissions/android.hardware.vulkan.version.xml
+sif /system/vendor/etc/permissions/android.hardware.vulkan.version.xml mode 01000644
+sif /system/vendor/etc/permissions/android.hardware.vulkan.version.xml uid 0
+sif /system/vendor/etc/permissions/android.hardware.vulkan.version.xml gid 0
+ea_set /system/vendor/etc/permissions/android.hardware.vulkan.version.xml security.selinux "u:object_r:vendor_configs_file:s0\000"
+write @KIT@/test3/meta-files/etc__permissions__android.hardware.wifi.direct.xml /system/vendor/etc/permissions/android.hardware.wifi.direct.xml
+sif /system/vendor/etc/permissions/android.hardware.wifi.direct.xml mode 01000644
+sif /system/vendor/etc/permissions/android.hardware.wifi.direct.xml uid 0
+sif /system/vendor/etc/permissions/android.hardware.wifi.direct.xml gid 0
+ea_set /system/vendor/etc/permissions/android.hardware.wifi.direct.xml security.selinux "u:object_r:vendor_configs_file:s0\000"
+write @KIT@/test3/meta-files/etc__permissions__android.hardware.wifi.xml /system/vendor/etc/permissions/android.hardware.wifi.xml
+sif /system/vendor/etc/permissions/android.hardware.wifi.xml mode 01000644
+sif /system/vendor/etc/permissions/android.hardware.wifi.xml uid 0
+sif /system/vendor/etc/permissions/android.hardware.wifi.xml gid 0
+ea_set /system/vendor/etc/permissions/android.hardware.wifi.xml security.selinux "u:object_r:vendor_configs_file:s0\000"
+write @KIT@/test3/meta-files/etc__permissions__android.software.sip.voip.xml /system/vendor/etc/permissions/android.software.sip.voip.xml
+sif /system/vendor/etc/permissions/android.software.sip.voip.xml mode 01000644
+sif /system/vendor/etc/permissions/android.software.sip.voip.xml uid 0
+sif /system/vendor/etc/permissions/android.software.sip.voip.xml gid 0
+ea_set /system/vendor/etc/permissions/android.software.sip.voip.xml security.selinux "u:object_r:vendor_configs_file:s0\000"
+symlink /system/vendor/firmware/wlan/qca_cld/wlan_mac.bin /persist/wlan_mac.bin
+ea_set /system/vendor/firmware/wlan/qca_cld/wlan_mac.bin security.selinux "u:object_r:vendor_file:s0\000"
+write @KIT@/test3/meta-files/lib__android.hardware.audio.common-util.so /system/vendor/lib/android.hardware.audio.common-util.so
+sif /system/vendor/lib/android.hardware.audio.common-util.so mode 01000644
+sif /system/vendor/lib/android.hardware.audio.common-util.so uid 0
+sif /system/vendor/lib/android.hardware.audio.common-util.so gid 0
+ea_set /system/vendor/lib/android.hardware.audio.common-util.so security.selinux "u:object_r:vendor_file:s0\000"
+write @KIT@/test3/meta-files/lib__android.hardware.audio.common@5.0-util.so /system/vendor/lib/android.hardware.audio.common@5.0-util.so
+sif /system/vendor/lib/android.hardware.audio.common@5.0-util.so mode 01000644
+sif /system/vendor/lib/android.hardware.audio.common@5.0-util.so uid 0
+sif /system/vendor/lib/android.hardware.audio.common@5.0-util.so gid 0
+ea_set /system/vendor/lib/android.hardware.audio.common@5.0-util.so security.selinux "u:object_r:vendor_file:s0\000"
+write @KIT@/test3/meta-files/lib__libdrm.so /system/vendor/lib/libdrm.so
+sif /system/vendor/lib/libdrm.so mode 01000644
+sif /system/vendor/lib/libdrm.so uid 0
+sif /system/vendor/lib/libdrm.so gid 0
+ea_set /system/vendor/lib/libdrm.so security.selinux "u:object_r:same_process_hal_file:s0\000"
+write @KIT@/test3/meta-files/lib__libeffectsconfig.so /system/vendor/lib/libeffectsconfig.so
+sif /system/vendor/lib/libeffectsconfig.so mode 01000644
+sif /system/vendor/lib/libeffectsconfig.so uid 0
+sif /system/vendor/lib/libeffectsconfig.so gid 0
+ea_set /system/vendor/lib/libeffectsconfig.so security.selinux "u:object_r:vendor_file:s0\000"
+write @KIT@/test3/meta-files/lib__libtinyxml.so /system/vendor/lib/libtinyxml.so
+sif /system/vendor/lib/libtinyxml.so mode 01000644
+sif /system/vendor/lib/libtinyxml.so uid 0
+sif /system/vendor/lib/libtinyxml.so gid 0
+ea_set /system/vendor/lib/libtinyxml.so security.selinux "u:object_r:vendor_file:s0\000"
+write @KIT@/test3/meta-files/lib64__android.hardware.audio.common-util.so /system/vendor/lib64/android.hardware.audio.common-util.so
+sif /system/vendor/lib64/android.hardware.audio.common-util.so mode 01000644
+sif /system/vendor/lib64/android.hardware.audio.common-util.so uid 0
+sif /system/vendor/lib64/android.hardware.audio.common-util.so gid 0
+ea_set /system/vendor/lib64/android.hardware.audio.common-util.so security.selinux "u:object_r:vendor_file:s0\000"
+write @KIT@/test3/meta-files/lib64__android.hardware.audio.common@5.0-util.so /system/vendor/lib64/android.hardware.audio.common@5.0-util.so
+sif /system/vendor/lib64/android.hardware.audio.common@5.0-util.so mode 01000644
+sif /system/vendor/lib64/android.hardware.audio.common@5.0-util.so uid 0
+sif /system/vendor/lib64/android.hardware.audio.common@5.0-util.so gid 0
+ea_set /system/vendor/lib64/android.hardware.audio.common@5.0-util.so security.selinux "u:object_r:vendor_file:s0\000"
+write @KIT@/test3/meta-files/lib64__libdrm.so /system/vendor/lib64/libdrm.so
+sif /system/vendor/lib64/libdrm.so mode 01000644
+sif /system/vendor/lib64/libdrm.so uid 0
+sif /system/vendor/lib64/libdrm.so gid 0
+ea_set /system/vendor/lib64/libdrm.so security.selinux "u:object_r:vendor_file:s0\000"
+write @KIT@/test3/meta-files/lib64__libeffectsconfig.so /system/vendor/lib64/libeffectsconfig.so
+sif /system/vendor/lib64/libeffectsconfig.so mode 01000644
+sif /system/vendor/lib64/libeffectsconfig.so uid 0
+sif /system/vendor/lib64/libeffectsconfig.so gid 0
+ea_set /system/vendor/lib64/libeffectsconfig.so security.selinux "u:object_r:vendor_file:s0\000"
+write @KIT@/test3/meta-files/lib64__libkeymaster4support.so /system/vendor/lib64/libkeymaster4support.so
+sif /system/vendor/lib64/libkeymaster4support.so mode 01000644
+sif /system/vendor/lib64/libkeymaster4support.so uid 0
+sif /system/vendor/lib64/libkeymaster4support.so gid 0
+ea_set /system/vendor/lib64/libkeymaster4support.so security.selinux "u:object_r:vendor_file:s0\000"
+write @KIT@/test3/meta-files/lib64__libtinyxml.so /system/vendor/lib64/libtinyxml.so
+sif /system/vendor/lib64/libtinyxml.so mode 01000644
+sif /system/vendor/lib64/libtinyxml.so uid 0
+sif /system/vendor/lib64/libtinyxml.so gid 0
+ea_set /system/vendor/lib64/libtinyxml.so security.selinux "u:object_r:vendor_file:s0\000"
+symlink /system/vendor/rfs/msm/adsp/hlos /persist/hlos_rfs/shared
+ea_set /system/vendor/rfs/msm/adsp/hlos security.selinux "u:object_r:vendor_file:s0\000"
+symlink /system/vendor/rfs/msm/adsp/ramdumps /data/vendor/tombstones/rfs/lpass
+ea_set /system/vendor/rfs/msm/adsp/ramdumps security.selinux "u:object_r:vendor_file:s0\000"
+symlink /system/vendor/rfs/msm/adsp/readonly/firmware /vendor/firmware_mnt
+ea_set /system/vendor/rfs/msm/adsp/readonly/firmware security.selinux "u:object_r:vendor_file:s0\000"
+symlink /system/vendor/rfs/msm/adsp/readonly/vendor/firmware /vendor/firmware
+ea_set /system/vendor/rfs/msm/adsp/readonly/vendor/firmware security.selinux "u:object_r:vendor_file:s0\000"
+symlink /system/vendor/rfs/msm/adsp/readwrite /persist/rfs/msm/adsp
+ea_set /system/vendor/rfs/msm/adsp/readwrite security.selinux "u:object_r:vendor_file:s0\000"
+symlink /system/vendor/rfs/msm/adsp/shared /persist/rfs/shared
+ea_set /system/vendor/rfs/msm/adsp/shared security.selinux "u:object_r:vendor_file:s0\000"
+symlink /system/vendor/rfs/msm/mpss/hlos /persist/hlos_rfs/shared
+ea_set /system/vendor/rfs/msm/mpss/hlos security.selinux "u:object_r:vendor_file:s0\000"
+symlink /system/vendor/rfs/msm/mpss/ramdumps /data/vendor/tombstones/rfs/modem
+ea_set /system/vendor/rfs/msm/mpss/ramdumps security.selinux "u:object_r:vendor_file:s0\000"
+symlink /system/vendor/rfs/msm/mpss/readonly/firmware /vendor/firmware_mnt
+ea_set /system/vendor/rfs/msm/mpss/readonly/firmware security.selinux "u:object_r:vendor_file:s0\000"
+symlink /system/vendor/rfs/msm/mpss/readonly/vendor/firmware /vendor/firmware
+ea_set /system/vendor/rfs/msm/mpss/readonly/vendor/firmware security.selinux "u:object_r:vendor_file:s0\000"
+symlink /system/vendor/rfs/msm/mpss/readwrite /persist/rfs/msm/mpss
+ea_set /system/vendor/rfs/msm/mpss/readwrite security.selinux "u:object_r:vendor_file:s0\000"
+symlink /system/vendor/rfs/msm/mpss/shared /persist/rfs/shared
+ea_set /system/vendor/rfs/msm/mpss/shared security.selinux "u:object_r:vendor_file:s0\000"
+rm /system/bin/lineage-diag.sh
+write test3/lineage-diag.sh /system/bin/lineage-diag.sh
+sif /system/bin/lineage-diag.sh mode 0100755
+sif /system/bin/lineage-diag.sh uid 0
+sif /system/bin/lineage-diag.sh gid 2000
+ea_set /system/bin/lineage-diag.sh security.selinux "u:object_r:system_file:s0\000"

@@ -1,0 +1,42 @@
+﻿11-20 13:11:28.954  2683  2683 F DEBUG   :     x4  fefefefefefefeff  x5  fefefefefefefeff  x6  fefefefefefefeff  x7  7f7f7f7f7f7f7f7f
+11-20 13:11:28.954  2683  2683 F DEBUG   :     x8  00000000000000f0  x9  e00474a74ca79821  x10 0000000000000001  x11 0000000000000000
+11-20 13:11:28.954  2683  2683 F DEBUG   :     x12 fffffff0ffffffdf  x13 000000000000003a  x14 0000000000000004  x15 ffffffffffffffff
+11-20 13:11:28.954  2683  2683 F DEBUG   :     x16 00000077c13458c0  x17 00000077c1323340  x18 00000077c2460000  x19 0000000000000a77
+11-20 13:11:28.954  2683  2683 F DEBUG   :     x20 0000000000000a77  x21 00000000ffffffff  x22 00000077c1864020  x23 00000077c1864020
+11-20 13:11:28.954  2683  2683 F DEBUG   :     x24 00000077c1864020  x25 0000000000000000  x26 0000000000000000  x27 0000000000000000
+11-20 13:11:28.954  2683  2683 F DEBUG   :     x28 0000000000000000  x29 0000007fd7569750
+11-20 13:11:28.954  2683  2683 F DEBUG   :     sp  0000007fd7569690  lr  00000077c12d6ecc  pc  00000077c12d6ef8
+11-20 13:11:28.957  2683  2683 F DEBUG   : 
+11-20 13:11:28.957  2683  2683 F DEBUG   : backtrace:
+11-20 13:11:28.957  2683  2683 F DEBUG   :       #00 pc 0000000000081ef8  /apex/com.android.runtime/lib64/bionic/libc.so (abort+160) (BuildId: 17db0765cecb9258845d33f214014b33)
+11-20 13:11:28.957  2683  2683 F DEBUG   :       #01 pc 0000000000007c70  /system/lib64/liblog.so (android_logger_get_prune_list+28) (BuildId: 3a29e8aee8a256b77778ff86a749bcb3)
+11-20 13:11:28.957  2683  2683 F DEBUG   :       #02 pc 0000000000007b68  /system/lib64/liblog.so (android_logger_get_log_version+116) (BuildId: 3a29e8aee8a256b77778ff86a749bcb3)
+11-20 13:11:28.957  2683  2683 F DEBUG   :       #03 pc 000000000000d24c  /system/vendor/lib64/libhealthbattery.so (OVR::OS::DockTelemetryReporter::reportDockTelemetry(bool, bool)+2844) (BuildId: de154356c90a1da4e8992910735b2e41)
+11-20 13:11:28.957  2683  2683 F DEBUG   :       #04 pc 00000000000070e0  /system/vendor/bin/hw/android.hardware.health@2.0-service.monterey (BuildId: 96d7ea2f0798d88ad823d9101801f511)
+11-20 13:11:33.942  2781  2781 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2781 (android.hardwar), pid 2781 (android.hardwar)
+11-20 13:11:33.961  2785  2785 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-20 13:11:33.961  2785  2785 F DEBUG   : LineageOS Version: '17.1-20261121-UNOFFICIAL-monterey'
+11-20 13:11:33.961  2785  2785 F DEBUG   : Build fingerprint: 'oculus/lineage_monterey/monterey:10/QQ3A.200805.001/eng.builder.20261121.001146:userdebug/test-keys'
+11-20 13:11:33.961  2785  2785 F DEBUG   : Revision: '0'
+11-20 13:11:33.961  2785  2785 F DEBUG   : ABI: 'arm64'
+11-20 13:11:33.962  2785  2785 F DEBUG   : Timestamp: 2026-11-20 13:11:33-1100
+11-20 13:11:33.962  2785  2785 F DEBUG   : pid: 2781, tid: 2781, name: android.hardwar  >>> /vendor/bin/hw/android.hardware.health@2.0-service.monterey <<<
+11-20 13:11:33.962  2785  2785 F DEBUG   : uid: 1000
+11-20 13:11:33.962  2785  2785 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+11-20 13:11:33.962  2785  2785 F DEBUG   : Abort message: 'Assertion failed: deviceTelemetryClient_.get() == nullptr'
+11-20 13:11:33.962  2785  2785 F DEBUG   :     x0  0000000000000000  x1  0000000000000add  x2  0000000000000006  x3  0000007fcd6eec30
+11-20 13:11:33.962  2785  2785 F DEBUG   :     x4  fefefefefefefeff  x5  fefefefefefefeff  x6  fefefefefefefeff  x7  7f7f7f7f7f7f7f7f
+11-20 13:11:33.962  2785  2785 F DEBUG   :     x8  00000000000000f0  x9  91afc4cfbbc7b4ec  x10 0000000000000001  x11 0000000000000000
+11-20 13:11:33.962  2785  2785 F DEBUG   :     x12 fffffff0ffffffdf  x13 000000000000003a  x14 0000000000000004  x15 ffffffffffffffff
+11-20 13:11:33.962  2785  2785 F DEBUG   :     x16 0000007135c388c0  x17 0000007135c16340  x18 0000007136fc8000  x19 0000000000000add
+11-20 13:11:33.962  2785  2785 F DEBUG   :     x20 0000000000000add  x21 00000000ffffffff  x22 0000007136672020  x23 0000007136672020
+11-20 13:11:33.962  2785  2785 F DEBUG   :     x24 0000007136672020  x25 0000000000000000  x26 0000000000000000  x27 0000000000000000
+11-20 13:11:33.962  2785  2785 F DEBUG   :     x28 0000000000000000  x29 0000007fcd6eecd0
+11-20 13:11:33.962  2785  2785 F DEBUG   :     sp  0000007fcd6eec10  lr  0000007135bc9ecc  pc  0000007135bc9ef8
+11-20 13:11:33.966  2785  2785 F DEBUG   : 
+11-20 13:11:33.966  2785  2785 F DEBUG   : backtrace:
+11-20 13:11:33.966  2785  2785 F DEBUG   :       #00 pc 0000000000081ef8  /apex/com.android.runtime/lib64/bionic/libc.so (abort+160) (BuildId: 17db0765cecb9258845d33f214014b33)
+11-20 13:11:33.966  2785  2785 F DEBUG   :       #01 pc 0000000000007c70  /system/lib64/liblog.so (android_logger_get_prune_list+28) (BuildId: 3a29e8aee8a256b77778ff86a749bcb3)
+11-20 13:11:33.966  2785  2785 F DEBUG   :       #02 pc 0000000000007b68  /system/lib64/liblog.so (android_logger_get_log_version+116) (BuildId: 3a29e8aee8a256b77778ff86a749bcb3)
+11-20 13:11:33.966  2785  2785 F DEBUG   :       #03 pc 000000000000d24c  /system/vendor/lib64/libhealthbattery.so (OVR::OS::DockTelemetryReporter::reportDockTelemetry(bool, bool)+2844) (BuildId: de154356c90a1da4e8992910735b2e41)
+11-20 13:11:33.966  2785  2785 F DEBUG   :       #04 pc 00000000000070e0  /system/vendor/bin/hw/android.hardware.health@2.0-service.monterey (BuildId: 96d7ea2f0798d88ad823d9101801f511)

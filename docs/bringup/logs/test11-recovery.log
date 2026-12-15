@@ -1,0 +1,330 @@
+[    0.000389] recovery filesystem table
+[    0.000470] =========================
+[    0.000478]   0 /  ext4 /dev/block/bootdevice/by-name/system_b 0
+[    0.004415]   1 /data  tmpfs tmpfs 0
+[    0.004488]   2 /misc  emmc /dev/block/bootdevice/by-name/misc 0
+[    0.007363]   3 /vendor/firmware_mnt  vfat /dev/block/bootdevice/by-name/modem_b 0
+[    0.012740]   4 /persist  ext4 /dev/block/bootdevice/by-name/private 0
+[    0.015439]   5 auto  auto /devices/soc/a800000.ssusb/a800000.dwc3/xhci-hcd.0.auto/usb* 0
+[    0.015531]   6 none  swap /dev/block/zram0 0
+[    0.015718]   7 /tmp  ramdisk ramdisk 0
+[    0.015786]
+[    0.016253] I:Boot command: boot-recovery
+[    0.016260] I:Got 4 arguments from boot message
+[    0.017631] /system/bin/recovery: unrecognized option `--prompt_and_wipe_data'
+[    0.017641] /system/bin/recovery: unrecognized option `--reason=prepareUserData failed for system user'
+[    0.018039] Loading make_device from librecovery_ui_ext.so
+[    0.018411] I:Brightness: 127 (50%)
+[    0.020166] Failed to find/open a drm device: No such file or directory
+[    0.020286] fb0 reports (possibly inaccurate):
+[    0.020292]   vi.bits_per_pixel = 32
+[    0.020297]   vi.red.offset   =   0   .length =   8
+[    0.020302]   vi.green.offset =   8   .length =   8
+[    0.020306]   vi.blue.offset  =  16   .length =   8
+[    0.046362] framebuffer: 0 (2880 x 1600)
+[    0.099645]           erasing_text: en_US (68 x 29 @ 960)
+[    0.100992]        no_command_text: en_US (124 x 29 @ 960)
+[    0.102155]             error_text: en_US (49 x 29 @ 960)
+[    0.104163] E:Failed to load bitmap cancel_wipe_data_text (error -1)
+[    0.104183] E:Failed to load bitmap factory_data_reset_text (error -1)
+[    0.104203] E:Failed to load bitmap try_again_text (error -1)
+[    0.104222] E:Failed to load bitmap wipe_data_confirmation_text (error -1)
+[    0.104240] E:Failed to load bitmap wipe_data_menu_header_text (error -1)
+[    0.152517] I:Starting recovery (pid 531) on Thu Jan  1 01:29:40 1970
+[    0.152531] I:
+[    0.152535] I:locale is [en_US]
+[    0.153790] SELinux:  Skipping /product_file_contexts:  empty file
+[    0.153844] SELinux:  Skipping /odm_file_contexts:  empty file
+[    0.153906] SELinux: Loaded file_contexts
+[    0.154262] recovery: [libfs_mgr]unknown fs_type "tmpfs" for /data
+[    0.170946] stage is []
+[    0.170966] reason is [prepareUserData failed for system user]
+[    0.172462] E:Failed to bind mount /mnt/staging/emulated/media/0 to /storage/emulated: No such file or directory
+[    0.180180] E:emulated failed to bind mount /mnt/staging/emulated/media/0 on /storage/emulated: No such file or directory
+[    0.212558] I:VolumeManager initialized
+[    0.214685]        installing_text: en_US (228 x 29 @ 960)
+[    0.221846] Command: "/system/bin/recovery" "--prompt_and_wipe_data" "--reason=prepareUserData failed for system user" "--locale=en_US"
+[    0.221853]
+[    0.222044] ro.boottime.adbd=3509778331
+[    0.222047] ro.boottime.init=2528
+[    0.222050] ro.boottime.init.selinux=50
+[    0.222053] ro.boottime.init.cold_boot_wait=685
+[    0.222056] ro.boottime.charger=3328651717
+[    0.222058] ro.boottime.ueventd=2625806196
+[    0.222060] ro.boottime.recovery=3330156873
+[    0.222122] ro.config.ringtone=Orion.ogg
+[    0.222125] ro.config.alarm_alert=Hassium.ogg
+[    0.222127] ro.config.notification_sound=Argon.ogg
+[    0.222131] ro.config.event_filtering_enabled=true
+[    0.222133] ro.config.upload_store_size_threshold=104857600
+[    0.222135] ro.config.telemetry_disk_size_limit_bytes=524288000
+[    0.222710] ro.dalvik.vm.native.bridge=0
+[    0.222713] dalvik.vm.isa.arm.variant=cortex-a53
+[    0.222724] dalvik.vm.isa.arm.features=default
+[    0.222727] dalvik.vm.isa.arm64.variant=generic
+[    0.222729] dalvik.vm.isa.arm64.features=default
+[    0.222732] dalvik.vm.dexopt.secondary=true
+[    0.222734] dalvik.vm.usejit=true
+[    0.222736] dalvik.vm.heapsize=512m
+[    0.222738] dalvik.vm.lockprof.threshold=500
+[    0.222742] dalvik.vm.dex2oat-Xms=64m
+[    0.222744] dalvik.vm.dex2oat-Xmx=512m
+[    0.222746] dalvik.vm.heapmaxfree=8m
+[    0.222748] dalvik.vm.heapminfree=512k
+[    0.222761] dalvik.vm.heapstartsize=8m
+[    0.222764] dalvik.vm.minidebuginfo=true
+[    0.222766] dalvik.vm.appimageformat=lz4
+[    0.222769] dalvik.vm.usejitprofiles=true
+[    0.222771] dalvik.vm.heapgrowthlimit=256m
+[    0.222773] dalvik.vm.image-dex2oat-Xms=64m
+[    0.222777] dalvik.vm.image-dex2oat-Xmx=64m
+[    0.222779] dalvik.vm.dex2oat-minidebuginfo=true
+[    0.222781] dalvik.vm.heaptargetutilization=0.75
+[    0.222784] dalvik.vm.dex2oat-max-image-block-size=524288
+[    0.222786] dalvik.vm.dex2oat-resolve-startup-strings=true
+[    0.222788] debug.sf.hw=1
+[    0.222790] debug.sf.show_pointer=0
+[    0.222793] debug.sf.auto_refresh_fast_path=1
+[    0.222796] debug.sf.shared_buffer_restrict=1
+[    0.222798] debug.egl.hw=1
+[    0.222800] debug.egl.swapPermissive=1
+[    0.222802] debug.atrace.tags.enableflags=0
+[    0.222804] debug.oculus.astcMura=0
+[    0.222807] debug.oculus.forceMura=3
+[    0.222809] debug.oculus.vrapilayers=GoCompatibility
+[    0.222811] debug.gralloc.enable_fb_ubwc=1
+[    0.222815] af.fast_track_multiplier=1
+[    0.222817] bt.max.hfpclient.connections=1
+[    0.222819] mm.enable.qcom_parser=30408703
+[    0.222821] mm.enable.smoothstreaming=true
+[    0.222824] ro.af.client_heap_size_kbyte=7168
+[    0.222826] ro.sf.lcd_density=235
+[    0.222828] ro.sf.lcd_density_scale=0.42
+[    0.222830] ro.adb.secure=0
+[    0.222832] ro.com.google.clientidbase=android-oculus
+[    0.222835] ro.frp.pst=/dev/block/bootdevice/by-name/frp
+[    0.222837] ro.ovr.os.api.version=129
+[    0.222840] ro.ovr.layoutscale=1.0
+[    0.222843] ro.ovr.settings_uri=com.oculus.systemactivities/com.oculus.systemactivities.PlatformActivity
+[    0.222845] ro.ovr.displaydensity=16
+[    0.222847] ro.sdm.uv_filter_cfg=3
+[    0.222849] ro.sdm.detail_enhance=0
+[    0.222852] ro.sdm.alpha_filter_cfg=1
+[    0.222854] ro.sdm.y_rgb_filter_cfg=3
+[    0.222856] ro.sdm.direction_detection=0
+[    0.222858] ro.hwui.use_vulkan=
+[    0.222860] ro.hwui.max_gpu_font_atlas_bytes=1048576
+[    0.222863] ro.vndk.lite=true
+[    0.222865] ro.vndk.version=29
+[    0.222867] ro.wifi.channels=
+[    0.222869] ro.allow.mock.location=0
+[    0.222875] ro.board.platform=msm8998
+[    0.222877] ro.build.id=QQ3A.200805.001
+[    0.222879] ro.build.date=Sat Nov 21 00:10:44 UTC 2026
+[    0.222882] ro.build.date.utc=1795219844
+[    0.222884] ro.build.host=lineage-build
+[    0.222886] ro.build.tags=test-keys
+[    0.222888] ro.build.type=userdebug
+[    0.222890] ro.build.user=builder
+[    0.222892] ro.build.flavor=lineage_monterey-userdebug
+[    0.222895] ro.build.display.id=lineage_monterey-userdebug 10 QQ3A.200805.001 eng.builder.20261121.001146 test-keys
+[    0.222897] ro.build.product=monterey
+[    0.222899] ro.build.version.sdk=29
+[    0.222901] ro.build.version.base_os=
+[    0.222903] ro.build.version.release=10
+[    0.222906] ro.build.version.codename=REL
+[    0.222908] ro.build.version.incremental=eng.builder.20261121.001146
+[    0.222910] ro.build.version.preview_sdk=0
+[    0.222912] ro.build.version.all_codenames=REL
+[    0.222916] ro.build.version.security_patch=2023-02-05
+[    0.222918] ro.build.version.preview_sdk_fingerprint=REL
+[    0.222920] ro.build.version.min_supported_target_sdk=23
+[    0.222922] ro.build.ab_update=true
+[    0.222926] ro.build.description=lineage_monterey-userdebug 10 QQ3A.200805.001 eng.builder.20261121.001146 test-keys
+[    0.222928] ro.build.characteristics=nosdcard
+[    0.222930] ro.build.system_root_image=true
+[    0.222932] ro.minui.pixel_format=RGBX_8888
+[    0.222935] ro.minui.default_rotation=ROTATION_DOWN
+[    0.222937] ro.radio.noril=yes
+[    0.222939] ro.bionic.arch=arm64
+[    0.222941] ro.bionic.2nd_arch=arm
+[    0.222943] ro.bionic.cpu_variant=generic
+[    0.222946] ro.bionic.2nd_cpu_variant=cortex-a53
+[    0.222948] ro.iorapd.enable=false
+[    0.222950] ro.oculus.sysimg.ver=1596585601
+[    0.222952] ro.secure=1
+[    0.222954] ro.system.build.id=QQ3A.200805.001
+[    0.222957] ro.system.build.date=Sat Nov 21 00:10:44 UTC 2026
+[    0.222959] ro.system.build.date.utc=1795219844
+[    0.222961] ro.system.build.tags=test-keys
+[    0.222966] ro.system.build.type=userdebug
+[    0.222970] ro.system.build.version.sdk=29
+[    0.222973] ro.system.build.version.release=10
+[    0.222975] ro.system.build.version.incremental=eng.builder.20261121.001146
+[    0.222977] ro.system.build.fingerprint=oculus/lineage_monterey/monterey:10/QQ3A.200805.001/builder11210010:userdebug/test-keys
+[    0.222980] ro.treble.enabled=false
+[    0.222982] ro.zygote=zygote64_32
+[    0.222984] ro.carrier=unknown
+[    0.222986] ro.lineage.build.version=17.1
+[    0.222989] ro.lineage.build.version.plat.rev=0
+[    0.222991] ro.lineage.build.version.plat.sdk=9
+[    0.222993] ro.lineage.device=monterey
+[    0.222995] ro.lineage.display.version=17.1-20261121-UNOFFICIAL-monterey
+[    0.222997] ro.lineage.version=17.1-20261121-UNOFFICIAL-monterey
+[    0.223000] ro.lineage.releasetype=UNOFFICIAL
+[    0.223002] ro.product.cpu.abi=arm64-v8a
+[    0.223004] ro.product.cpu.abilist=arm64-v8a,armeabi-v7a,armeabi
+[    0.223006] ro.product.cpu.abilist32=armeabi-v7a,armeabi
+[    0.223008] ro.product.cpu.abilist64=arm64-v8a
+[    0.223011] ro.product.odm.name=lineage_monterey
+[    0.223013] ro.product.odm.brand=oculus
+[    0.223015] ro.product.odm.model=Quest
+[    0.223017] ro.product.odm.device=monterey
+[    0.223019] ro.product.odm.manufacturer=oculus
+[    0.223022] ro.product.name=lineage_monterey
+[    0.223024] ro.product.board=monterey
+[    0.223026] ro.product.brand=oculus
+[    0.223028] ro.product.model=Quest
+[    0.223030] ro.product.device=monterey
+[    0.223033] ro.product.locale=en-US
+[    0.223035] ro.product.system.name=lineage_monterey
+[    0.223037] ro.product.system.brand=oculus
+[    0.223042] ro.product.system.model=Quest
+[    0.223044] ro.product.system.device=monterey
+[    0.223046] ro.product.system.manufacturer=oculus
+[    0.223049] ro.product.vendor.name=lineage_monterey
+[    0.223051] ro.product.vendor.brand=oculus
+[    0.223053] ro.product.vendor.model=Quest
+[    0.223055] ro.product.vendor.device=monterey
+[    0.223057] ro.product.vendor.manufacturer=oculus
+[    0.223060] ro.product.manufacturer=oculus
+[    0.223062] ro.product.first_api_level=25
+[    0.223064] ro.baseband=apq
+[    0.223066] ro.bootmode=unknown
+[    0.223068] ro.hardware=monterey
+[    0.223071] ro.opengles.version=196610
+[    0.223073] ro.recovery.ui.margin_width=400
+[    0.223075] ro.recovery.ui.margin_height=480
+[    0.223077] ro.revision=0
+[    0.223079] ro.bluetooth.hfp.ver=1.6
+[    0.223082] ro.bluetooth.profiles=hid,a2dp
+[    0.223084] ro.bluetooth.emb_wp_mode=true
+[    0.223086] ro.bootimage.build.date=Sat Nov 21 00:10:44 UTC 2026
+[    0.223088] ro.bootimage.build.date.utc=1795219844
+[    0.223090] ro.bootimage.build.fingerprint=oculus/lineage_monterey/monterey:10/QQ3A.200805.001/builder11210010:userdebug/test-keys
+[    0.223093] ro.bootloader=unknown
+[    0.223095] ro.debuggable=1
+[    0.223097] ro.modversion=17.1-20261121-UNOFFICIAL-monterey
+[    0.223099] ro.postinstall.fstab.prefix=/system
+[    0.223101] ro.lineagelegal.url=https://lineageos.org/legal
+[    0.223104] ro.storage_manager.enabled=true
+[    0.223106] ro.surface_flinger.protected_contents=true
+[    0.223108] ro.surface_flinger.discard_framebuffer_surface=true
+[    0.223110] ro.property_service.version=2
+[    0.223112] ro.control_privapp_permissions=enforce
+[    0.223115] ro.actionable_compatible_property.enabled=false
+[    0.223117] drm.service.enabled=true
+[    0.223119] mmp.enable.3g2=true
+[    0.223121] ovr.panel.black_level=0.0001
+[    0.223123] ovr.panel.white_point.x=0.3127
+[    0.223126] ovr.panel.white_point.y=0.3290
+[    0.223128] ovr.panel.adjust_colorspace=1
+[    0.223131] init.svc.adbd=running
+[    0.223134] init.svc.charger=running
+[    0.223136] init.svc.ueventd=running
+[    0.223138] init.svc.recovery=running
+[    0.223140] init.svc.fastbootd=stopped
+[    0.223142] vidc.enc.dcvs.extra-buff-count=2
+[    0.223144] audio.a2dp.codec.latency=300/300/300/300
+[    0.223147] audio.offload.disable=true
+[    0.223149] audio.deep_buffer.media=true
+[    0.223151] media.metrics.enabled=0
+[    0.223153] media.recorder.show_manufacturer_and_model=true
+[    0.223158] media.stagefright.enable-aac=true
+[    0.223160] media.stagefright.enable-qcp=true
+[    0.223162] media.stagefright.enable-http=true
+[    0.223164] media.stagefright.enable-scan=true
+[    0.223167] media.stagefright.enable-player=true
+[    0.223169] media.aac_51_output_enabled=true
+[    0.223171] aaudio.mmap_policy=1
+[    0.223173] aaudio.hw_burst_min_usec=2000
+[    0.223175] aaudio.mmap_exclusive_policy=1
+[    0.223178] persist.bt.a2dp.aac_disable=true
+[    0.223180] persist.mm.enable.prefetch=true
+[    0.223182] persist.hwc.enable_vds=1
+[    0.223184] persist.ovr.usb.xrsp_enabled=1
+[    0.223186] persist.ovr.disable.sensorproxy=true
+[    0.223189] persist.ovr.global_cac=1
+[    0.223191] persist.ovr.nux_flow_version=1
+[    0.223193] keyguard.no_require_sim=true
+[    0.223195] tombstoned.max_tombstone_count=50
+[    0.223513] ro.boot.adb=1
+[    0.223517] ro.boot.secure=1
+[    0.223519] ro.boot.dtb_idx=-1347440721
+[    0.223523] ro.boot.selinux=permissive
+[    0.223525] ro.boot.baseband=apq
+[    0.223527] ro.boot.configfs=true
+[    0.223530] ro.boot.hardware=monterey
+[    0.223532] ro.boot.keymaster=1
+[    0.223536] ro.boot.bootdevice=1da4000.ufshc
+[    0.223538] ro.boot.panel_type=1TJ350
+[    0.223540] ro.boot.veritymode=enforcing
+[    0.223542] ro.boot.slot_suffix=_b
+[    0.223545] ro.boot.verifiedbootstate=orange
+[    0.223547] ro.boot.bootloader_ipd_offset=576
+[    0.223606] sys.usb.ffs.ready=1
+[    0.223634] ro.build.fingerprint=oculus/lineage_monterey/monterey:10/QQ3A.200805.001/eng.builder.20261121.001146:userdebug/test-keys
+[    0.223708] ro.gsid.image_running=0
+[    0.223872] log.tag.stats_log=I
+[    0.223899] ro.logd.size.stats=64K
+[    0.224233] persist.debug.wfd.enable=1
+[    0.224236] persist.debug.dalvik.vm.core_platform_api_policy=just-warn
+[    0.224279] ro.persistent_properties.ready=true
+[    0.224308] pm.dexopt.boot=verify
+[    0.224311] pm.dexopt.ab-ota=speed-profile
+[    0.224313] pm.dexopt.shared=speed
+[    0.224317] pm.dexopt.install=speed-profile
+[    0.224319] pm.dexopt.inactive=verify
+[    0.224321] pm.dexopt.bg-dexopt=speed-profile
+[    0.224323] pm.dexopt.first-boot=quicken
+[    0.224433] ro.boot.serialno=<HEADSET_SERIAL>
+[    0.224435] ro.serialno=<HEADSET_SERIAL>
+[    0.224461] service.adb.root=1
+[    0.224464] security.perf_harden=1
+[    0.224538] net.bt.name=Android
+[    0.224541] net.tethering.noprovisioning=true
+[    0.224543] sys.usb.state=adb
+[    0.224547] sys.usb.controller=a800000.dwc3
+[    0.224549] persist.sys.dun.override=0
+[    0.224551] persist.sys.usb.config=adb
+[    0.224554] persist.sys.wfd.virtual=0
+[    0.224557] persist.sys.dalvik.vm.lib.2=libart.so
+[    0.224580] sys.usb.config=adb
+[    0.224583] sys.usb.configfs=1
+[    0.224805] ro.odm.build.id=QQ3A.200805.001
+[    0.224808] ro.odm.build.date=Fri Nov 20 16:00:37 UTC 2026
+[    0.224810] ro.odm.build.date.utc=1795190437
+[    0.224816] ro.odm.build.tags=test-keys
+[    0.224818] ro.odm.build.type=userdebug
+[    0.224820] ro.odm.build.version.sdk=29
+[    0.224823] ro.odm.build.version.release=10
+[    0.224825] ro.odm.build.version.incremental=eng.builder.20261120.160129
+[    0.224828] ro.odm.build.fingerprint=oculus/lineage_monterey/monterey:10/QQ3A.200805.001/builder11201600:userdebug/test-keys
+[    0.224831] ro.odm.product.cpu.abilist=arm64-v8a,armeabi-v7a,armeabi
+[    0.224833] ro.odm.product.cpu.abilist32=armeabi-v7a,armeabi
+[    0.224835] ro.odm.product.cpu.abilist64=arm64-v8a
+[    0.224838] ro.vendor.build.id=QQ3A.200805.001
+[    0.224840] ro.vendor.build.date=Sat Nov 21 00:10:44 UTC 2026
+[    0.224844] ro.vendor.build.date.utc=1795219844
+[    0.224846] ro.vendor.build.tags=test-keys
+[    0.224848] ro.vendor.build.type=userdebug
+[    0.224850] ro.vendor.build.version.sdk=29
+[    0.224852] ro.vendor.build.version.release=10
+[    0.224855] ro.vendor.build.version.incremental=eng.builder.20261121.001146
+[    0.224857] ro.vendor.build.fingerprint=oculus/lineage_monterey/monterey:10/QQ3A.200805.001/builder11210010:userdebug/test-keys
+[    0.224859] ro.vendor.build.security_patch=
+[    0.224866] ro.vendor.product.cpu.abilist=arm64-v8a,armeabi-v7a,armeabi
+[    0.224868] ro.vendor.product.cpu.abilist32=armeabi-v7a,armeabi
+[    0.224871] ro.vendor.product.cpu.abilist64=arm64-v8a
+[    0.224873] vendor.debug.time_services.enable=false
+[    0.224914]

@@ -1,0 +1,145 @@
+mkdir /system/lib64/oculus-tracking
+sif /system/lib64/oculus-tracking mode 040755
+sif /system/lib64/oculus-tracking uid 0
+sif /system/lib64/oculus-tracking gid 0
+ea_set /system/lib64/oculus-tracking security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/trackingservice /system/bin/trackingservice
+sif /system/bin/trackingservice mode 0100755
+sif /system/bin/trackingservice uid 0
+sif /system/bin/trackingservice gid 2000
+ea_set /system/bin/trackingservice security.selinux "u:object_r:system_file:s0\000"
+write @KIT@/test3/test23/trackingservice.rc /system/etc/init/trackingservice.rc
+sif /system/etc/init/trackingservice.rc mode 0100644
+sif /system/etc/init/trackingservice.rc uid 0
+sif /system/etc/init/trackingservice.rc gid 0
+ea_set /system/etc/init/trackingservice.rc security.selinux "u:object_r:system_file:s0\000"
+write @KIT@/test3/test23/libtrackshim.so /system/lib64/oculus-tracking/libtrackshim.so
+sif /system/lib64/oculus-tracking/libtrackshim.so mode 0100644
+sif /system/lib64/oculus-tracking/libtrackshim.so uid 0
+sif /system/lib64/oculus-tracking/libtrackshim.so gid 0
+ea_set /system/lib64/oculus-tracking/libtrackshim.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libcalibrationstore.so /system/lib64/oculus-tracking/libcalibrationstore.so
+sif /system/lib64/oculus-tracking/libcalibrationstore.so mode 0100644
+sif /system/lib64/oculus-tracking/libcalibrationstore.so uid 0
+sif /system/lib64/oculus-tracking/libcalibrationstore.so gid 0
+ea_set /system/lib64/oculus-tracking/libcalibrationstore.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libcameramuxmodemonitor.so /system/lib64/oculus-tracking/libcameramuxmodemonitor.so
+sif /system/lib64/oculus-tracking/libcameramuxmodemonitor.so mode 0100644
+sif /system/lib64/oculus-tracking/libcameramuxmodemonitor.so uid 0
+sif /system/lib64/oculus-tracking/libcameramuxmodemonitor.so gid 0
+ea_set /system/lib64/oculus-tracking/libcameramuxmodemonitor.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libdeviceid.so /system/lib64/oculus-tracking/libdeviceid.so
+sif /system/lib64/oculus-tracking/libdeviceid.so mode 0100644
+sif /system/lib64/oculus-tracking/libdeviceid.so uid 0
+sif /system/lib64/oculus-tracking/libdeviceid.so gid 0
+ea_set /system/lib64/oculus-tracking/libdeviceid.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libeventflaghelper.so /system/lib64/oculus-tracking/libeventflaghelper.so
+sif /system/lib64/oculus-tracking/libeventflaghelper.so mode 0100644
+sif /system/lib64/oculus-tracking/libeventflaghelper.so uid 0
+sif /system/lib64/oculus-tracking/libeventflaghelper.so gid 0
+ea_set /system/lib64/oculus-tracking/libeventflaghelper.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libgammacorrection.so /system/lib64/oculus-tracking/libgammacorrection.so
+sif /system/lib64/oculus-tracking/libgammacorrection.so mode 0100644
+sif /system/lib64/oculus-tracking/libgammacorrection.so uid 0
+sif /system/lib64/oculus-tracking/libgammacorrection.so gid 0
+ea_set /system/lib64/oculus-tracking/libgammacorrection.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libgatekeeperclient.so /system/lib64/oculus-tracking/libgatekeeperclient.so
+sif /system/lib64/oculus-tracking/libgatekeeperclient.so mode 0100644
+sif /system/lib64/oculus-tracking/libgatekeeperclient.so uid 0
+sif /system/lib64/oculus-tracking/libgatekeeperclient.so gid 0
+ea_set /system/lib64/oculus-tracking/libgatekeeperclient.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libimagebuffer.so /system/lib64/oculus-tracking/libimagebuffer.so
+sif /system/lib64/oculus-tracking/libimagebuffer.so mode 0100644
+sif /system/lib64/oculus-tracking/libimagebuffer.so uid 0
+sif /system/lib64/oculus-tracking/libimagebuffer.so gid 0
+ea_set /system/lib64/oculus-tracking/libimagebuffer.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libinputsettingsservice.so /system/lib64/oculus-tracking/libinputsettingsservice.so
+sif /system/lib64/oculus-tracking/libinputsettingsservice.so mode 0100644
+sif /system/lib64/oculus-tracking/libinputsettingsservice.so uid 0
+sif /system/lib64/oculus-tracking/libinputsettingsservice.so gid 0
+ea_set /system/lib64/oculus-tracking/libinputsettingsservice.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libnotificationproxyclient.so /system/lib64/oculus-tracking/libnotificationproxyclient.so
+sif /system/lib64/oculus-tracking/libnotificationproxyclient.so mode 0100644
+sif /system/lib64/oculus-tracking/libnotificationproxyclient.so uid 0
+sif /system/lib64/oculus-tracking/libnotificationproxyclient.so gid 0
+ea_set /system/lib64/oculus-tracking/libnotificationproxyclient.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libosutils.so /system/lib64/oculus-tracking/libosutils.so
+sif /system/lib64/oculus-tracking/libosutils.so mode 0100644
+sif /system/lib64/oculus-tracking/libosutils.so uid 0
+sif /system/lib64/oculus-tracking/libosutils.so gid 0
+ea_set /system/lib64/oculus-tracking/libosutils.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libpermission.so /system/lib64/oculus-tracking/libpermission.so
+sif /system/lib64/oculus-tracking/libpermission.so mode 0100644
+sif /system/lib64/oculus-tracking/libpermission.so uid 0
+sif /system/lib64/oculus-tracking/libpermission.so gid 0
+ea_set /system/lib64/oculus-tracking/libpermission.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libremoteservice.so /system/lib64/oculus-tracking/libremoteservice.so
+sif /system/lib64/oculus-tracking/libremoteservice.so mode 0100644
+sif /system/lib64/oculus-tracking/libremoteservice.so uid 0
+sif /system/lib64/oculus-tracking/libremoteservice.so gid 0
+ea_set /system/lib64/oculus-tracking/libremoteservice.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libsensorclientutils.so /system/lib64/oculus-tracking/libsensorclientutils.so
+sif /system/lib64/oculus-tracking/libsensorclientutils.so mode 0100644
+sif /system/lib64/oculus-tracking/libsensorclientutils.so uid 0
+sif /system/lib64/oculus-tracking/libsensorclientutils.so gid 0
+ea_set /system/lib64/oculus-tracking/libsensorclientutils.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libtelemetry.so /system/lib64/oculus-tracking/libtelemetry.so
+sif /system/lib64/oculus-tracking/libtelemetry.so mode 0100644
+sif /system/lib64/oculus-tracking/libtelemetry.so uid 0
+sif /system/lib64/oculus-tracking/libtelemetry.so gid 0
+ea_set /system/lib64/oculus-tracking/libtelemetry.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libtrackingengines.so /system/lib64/oculus-tracking/libtrackingengines.so
+sif /system/lib64/oculus-tracking/libtrackingengines.so mode 0100644
+sif /system/lib64/oculus-tracking/libtrackingengines.so uid 0
+sif /system/lib64/oculus-tracking/libtrackingengines.so gid 0
+ea_set /system/lib64/oculus-tracking/libtrackingengines.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libtrackinginjection-service.so /system/lib64/oculus-tracking/libtrackinginjection-service.so
+sif /system/lib64/oculus-tracking/libtrackinginjection-service.so mode 0100644
+sif /system/lib64/oculus-tracking/libtrackinginjection-service.so uid 0
+sif /system/lib64/oculus-tracking/libtrackinginjection-service.so gid 0
+ea_set /system/lib64/oculus-tracking/libtrackinginjection-service.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libtrackingutils.so /system/lib64/oculus-tracking/libtrackingutils.so
+sif /system/lib64/oculus-tracking/libtrackingutils.so mode 0100644
+sif /system/lib64/oculus-tracking/libtrackingutils.so uid 0
+sif /system/lib64/oculus-tracking/libtrackingutils.so gid 0
+ea_set /system/lib64/oculus-tracking/libtrackingutils.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libvrsensors-hidlwrapper.so /system/lib64/oculus-tracking/libvrsensors-hidlwrapper.so
+sif /system/lib64/oculus-tracking/libvrsensors-hidlwrapper.so mode 0100644
+sif /system/lib64/oculus-tracking/libvrsensors-hidlwrapper.so uid 0
+sif /system/lib64/oculus-tracking/libvrsensors-hidlwrapper.so gid 0
+ea_set /system/lib64/oculus-tracking/libvrsensors-hidlwrapper.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libvrsensors-utils.so /system/lib64/oculus-tracking/libvrsensors-utils.so
+sif /system/lib64/oculus-tracking/libvrsensors-utils.so mode 0100644
+sif /system/lib64/oculus-tracking/libvrsensors-utils.so uid 0
+sif /system/lib64/oculus-tracking/libvrsensors-utils.so gid 0
+ea_set /system/lib64/oculus-tracking/libvrsensors-utils.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/libwakelock.so /system/lib64/oculus-tracking/libwakelock.so
+sif /system/lib64/oculus-tracking/libwakelock.so mode 0100644
+sif /system/lib64/oculus-tracking/libwakelock.so uid 0
+sif /system/lib64/oculus-tracking/libwakelock.so gid 0
+ea_set /system/lib64/oculus-tracking/libwakelock.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/vendor.oculus.hardware.graphics.composer@1.0.so /system/lib64/oculus-tracking/vendor.oculus.hardware.graphics.composer@1.0.so
+sif /system/lib64/oculus-tracking/vendor.oculus.hardware.graphics.composer@1.0.so mode 0100644
+sif /system/lib64/oculus-tracking/vendor.oculus.hardware.graphics.composer@1.0.so uid 0
+sif /system/lib64/oculus-tracking/vendor.oculus.hardware.graphics.composer@1.0.so gid 0
+ea_set /system/lib64/oculus-tracking/vendor.oculus.hardware.graphics.composer@1.0.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/vendor.oculus.hardware.graphics.composer@1.1.so /system/lib64/oculus-tracking/vendor.oculus.hardware.graphics.composer@1.1.so
+sif /system/lib64/oculus-tracking/vendor.oculus.hardware.graphics.composer@1.1.so mode 0100644
+sif /system/lib64/oculus-tracking/vendor.oculus.hardware.graphics.composer@1.1.so uid 0
+sif /system/lib64/oculus-tracking/vendor.oculus.hardware.graphics.composer@1.1.so gid 0
+ea_set /system/lib64/oculus-tracking/vendor.oculus.hardware.graphics.composer@1.1.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/vendor.oculus.hardware.sensors@1.0.so /system/lib64/oculus-tracking/vendor.oculus.hardware.sensors@1.0.so
+sif /system/lib64/oculus-tracking/vendor.oculus.hardware.sensors@1.0.so mode 0100644
+sif /system/lib64/oculus-tracking/vendor.oculus.hardware.sensors@1.0.so uid 0
+sif /system/lib64/oculus-tracking/vendor.oculus.hardware.sensors@1.0.so gid 0
+ea_set /system/lib64/oculus-tracking/vendor.oculus.hardware.sensors@1.0.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/vendor.oculus.hardware.sensors_java@1.0.so /system/lib64/oculus-tracking/vendor.oculus.hardware.sensors_java@1.0.so
+sif /system/lib64/oculus-tracking/vendor.oculus.hardware.sensors_java@1.0.so mode 0100644
+sif /system/lib64/oculus-tracking/vendor.oculus.hardware.sensors_java@1.0.so uid 0
+sif /system/lib64/oculus-tracking/vendor.oculus.hardware.sensors_java@1.0.so gid 0
+ea_set /system/lib64/oculus-tracking/vendor.oculus.hardware.sensors_java@1.0.so security.selinux "u:object_r:system_lib_file:s0\000"
+write @KIT@/test3/test22/lib64/vendor.oculus.hardware.telemetry@1.0.so /system/lib64/oculus-tracking/vendor.oculus.hardware.telemetry@1.0.so
+sif /system/lib64/oculus-tracking/vendor.oculus.hardware.telemetry@1.0.so mode 0100644
+sif /system/lib64/oculus-tracking/vendor.oculus.hardware.telemetry@1.0.so uid 0
+sif /system/lib64/oculus-tracking/vendor.oculus.hardware.telemetry@1.0.so gid 0
+ea_set /system/lib64/oculus-tracking/vendor.oculus.hardware.telemetry@1.0.so security.selinux "u:object_r:system_lib_file:s0\000"
