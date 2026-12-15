@@ -44,6 +44,7 @@ line) gets a row here with status HAND when tried and TREE once committed.
 | loop | q1posed: /dev/q1track is created by q1posed itself (mode 0755), poses 0644, haptics 0666 | HAND |
 | loop | Lock screen off: `locksettings set-disabled true`, `settings put secure lockscreen.disabled 1`, `settings put system screen_off_timeout 2147483647`, `svc power stayon true` (stay_on_while_plugged_in 7). Tree: `overlay/` sets config_disableLockscreenByDefault | HAND + TREE (overlay UNTESTED) |
 | loop | Betta r304 to r316 installed with `adb install -r` (debug key). Betta set as home live: `cmd package set-home-activity io.github.bubbagum88.betta/io.github.bubbagum88.questshell.HomeSlot` (revert `com.android.launcher3/.lineage.LineageLauncher`) | HAND |
+| loop | `track_watch.sh` publishes `vendor.q1.tracking.state` / `vendor.q1.tracking.controllers`; init files and scripts installed by `vr-tracking.mk` (opt-in `MONTEREY_VR_STACK=true`) | TREE (host-tested with fake tools; not run on a headset) |
 
 Not in the tree on purpose: Monado/Betta APKs and libs (hashes above), Meta binaries.
 Open: health HAL aborts every 5 s (needs the telemetry stub), calibrationserver.rc `shutdown delayed 5` parse error, ovrstub.log never created, SELinux still permissive.
