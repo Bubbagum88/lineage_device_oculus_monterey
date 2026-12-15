@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copy to .repo/local_manifests/monterey.xml in a lineage-17.1 tree, then `repo sync`.
+     Revisions match pins.env. monado-quest1 must be readable by you (it is private today). -->
+<manifest>
+  <remote name="bg" fetch="https://github.com/Bubbagum88/" />
+  <project name="lineage_device_oculus_monterey" path="device/oculus/monterey" remote="bg"
+           revision="cf28fabf2fc7e5f257966625cf8c942848b91314" />
+  <project name="monado-quest1" path="external/monado-quest1" remote="bg"
+           revision="6397a109" />
+  <project name="betta-quest" path="external/betta-quest" remote="bg"
+           revision="ca365669" />
+</manifest>
