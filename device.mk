@@ -134,3 +134,6 @@ $(call inherit-product, vendor/oculus/monterey/monterey-vendor.mk)
 # art 50 px inward per eye). See docs/bringup/CHANGES-tracking.md, test 34.
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilts/bootanimation/bootanimation.zip:$(TARGET_COPY_OUT_SYSTEM)/media/bootanimation.zip
+
+# OpenXR runtime registration files (opt-in: MONTEREY_VR_STACK=true, see vr-runtime.mk)
+$(call inherit-product, $(LOCAL_PATH)/vr-runtime.mk)
