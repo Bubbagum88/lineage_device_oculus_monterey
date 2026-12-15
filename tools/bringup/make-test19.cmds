@@ -1,0 +1,6 @@
+rm /system/bin/lineage-diag.sh
+write @KIT@/test3/lineage-diag.sh /system/bin/lineage-diag.sh
+sif /system/bin/lineage-diag.sh mode 0100755
+sif /system/bin/lineage-diag.sh uid 0
+sif /system/bin/lineage-diag.sh gid 2000
+ea_set /system/bin/lineage-diag.sh security.selinux "u:object_r:system_file:s0\000"

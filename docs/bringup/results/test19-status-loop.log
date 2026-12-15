@@ -1,0 +1,6 @@
+20261214-221315  boot=1  focus=org.lineageos.setupwizard/org.lineageos.setupwizard.WelcomeActivity  batt=84%  hot=pmi8998_tz=37.0C  crashHits=5  -> 20261214-221315-start
+20261214-221649  boot=1  focus=com.android.settings/com.android.settings.homepage.SettingsHomepageActivity  batt=84%  hot=pmi8998_tz=37.0C  crashHits=5  -> 20261214-221649-settings
+20261214-221709  boot=1  focus=com.android.settings/com.android.settings.homepage.SettingsHomepageActivity  batt=84%  hot=pmi8998_tz=37.0C  fan=1950rpm  crashHits=5  -> 20261214-221709-home
+20261214-221715  boot=1  focus=com.android.settings/com.android.settings.homepage.SettingsHomepageActivity  batt=84%  hot=pmi8998_tz=37.0C  fan=1950rpm  crashHits=5  -> 20261214-221715-loop
+20261214-221819  boot=1  focus=com.android.settings/com.android.settings.homepage.SettingsHomepageActivity  batt=84%  hot=pmi8998_tz=37.0C  fan=1980rpm  crashHits=5  -> 20261214-221819-loop
+20261214-221923  boot=1  focus=com.android.settings/com.android.settings.homepage.SettingsHomepageActivity  batt=84%  hot=pm8005_tz=37.0C  fan=1980rpm  crashHits=5  -> 20261214-221923-loop

@@ -1,0 +1,41 @@
+== Adreno lines (logcat, LineageOS test 13, one process) ==
+11-21 00:11:56.965 16515 16547 I AdrenoGLES-0: QUALCOMM build                   : feb9270, If5f0b160d1
+11-21 00:11:56.965 16515 16547 I AdrenoGLES-0: Build Date                       : 06/03/21
+11-21 00:11:56.965 16515 16547 I AdrenoGLES-0: OpenGL ES Shader Compiler Version: EV031.35.05.00
+11-21 00:11:56.965 16515 16547 I AdrenoGLES-0: Local Branch                     : 
+11-21 00:11:56.965 16515 16547 I AdrenoGLES-0: Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.8.4.R1.10.00.00.559.062
+11-21 00:11:56.965 16515 16547 I AdrenoGLES-0: Remote Branch                    : NONE
+11-21 00:11:56.965 16515 16547 I AdrenoGLES-0: Reconstruct Branch               : NOTHING
+11-21 00:11:56.965 16515 16547 I AdrenoGLES-0: Build Config                     : S L 8.0.12 AArch64
+11-21 00:11:56.965 16515 16547 I AdrenoGLES-0: Driver Path                      : /system/vendor/lib64/libGLESv2_adreno.so
+11-21 00:11:56.972 16515 16547 I AdrenoGLES-0: PFP: 0x005ff114, ME: 0x005ff066
+11-21 00:11:47.025 14345 14391 I AdrenoVK-0: ===== BEGIN DUMP OF OVERRIDDEN SETTINGS =====
+11-21 00:11:47.025 14345 14391 I AdrenoVK-0: ===== END DUMP OF OVERRIDDEN SETTINGS =====
+11-21 00:11:47.025 14345 14391 I AdrenoVK-0: QUALCOMM build          : feb9270, If5f0b160d1
+
+== SurfaceFlinger GLES line, LineageOS ==
+GLES: Qualcomm Technolgies, Adreno (TM) 4XX, OpenGL ES 3.0
+GL_EXT_debug_marker GL_OES_EGL_image_external GL_OES_compressed_ETC1_RGB8_texture 
+
+== SurfaceFlinger GLES line, stock: Adreno (TM) 540, OpenGL ES 3.2 V@0555.0 (GIT@feb9270, If5f0b160d1, 1622767863) (Date:06/03/21) + ~100 extensions ==
+
+== /dev/kgsl-3d0 (ueventd.monterey.rc + SELinux audit) ==
+/dev/kgsl-3d0  0666 system system (ueventd.monterey.rc)
+logs/test13-live/lineage-diag/logcat.txt:path="/dev/kgsl-3d0" dev="tmpfs" ino=9594 ioctlcmd=946 scontext=u:r:surfaceflinger:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+
+== /vendor/etc/permissions in the flashed image (test 13; mode uid gid name) ==
+(test 13 image as flashed, before the test 14 fix:)
+100700 root root  /system/vendor/etc/permissions/android.hardware.audio.low_latency.xml
+100700 root root  /system/vendor/etc/permissions/android.hardware.audio.pro.xml
+100700 root root  /system/vendor/etc/permissions/android.hardware.bluetooth.xml
+100700 root root  /system/vendor/etc/permissions/android.hardware.bluetooth_le.xml
+100700 root root  /system/vendor/etc/permissions/android.hardware.opengles.aep.xml
+100700 root root  /system/vendor/etc/permissions/android.hardware.usb.host.xml
+100700 root root  /system/vendor/etc/permissions/android.hardware.vulkan.compute.xml
+100700 root root  /system/vendor/etc/permissions/android.hardware.vulkan.level.xml
+100700 root root  /system/vendor/etc/permissions/android.hardware.vulkan.version.xml
+100700 root root  /system/vendor/etc/permissions/android.hardware.wifi.direct.xml
+100700 root root  /system/vendor/etc/permissions/android.hardware.wifi.xml
+100700 root root  /system/vendor/etc/permissions/android.software.sip.voip.xml
+unchanged: 100644 0 0 handheld_core_hardware.xml
+Live command to get the real ls -lZ on Lineage: adb shell 'ls -lZ /dev/kgsl-3d0 /vendor/etc/permissions'
