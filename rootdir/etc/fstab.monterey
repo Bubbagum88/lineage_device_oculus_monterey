@@ -1,12 +1,19 @@
 /dev/block/bootdevice/by-name/system                             /                        ext4     ro,barrier=1          wait,slotselect
-# BRING-UP: /data is a RAM disk so the first boots never touch the stock
+# BRING-UP: /data lives in RAM so the first boots never touch the stock
 # userdata (Meta's encrypted data stays as it is, and nothing persists across
-# reboots). Put this line back before daily use:
+# reboots). It is ext4 on /dev/block/loop7, made by lineage-ramdata.sh just
+# before mount_all --late: plain tmpfs has no user.* xattrs, so PackageManager
+# wiped user 0 and vold sent the device to recovery ("prepareUserData failed").
+# tmpfs stays as the fallback. Put the userdata line back before daily use:
 # /dev/block/bootdevice/by-name/userdata                           /data                    ext4     noatime,nosuid,nodev,barrier=1,noauto_da_alloc       latemount,wait,check,formattable,fileencryption=ice,reservedsize=128M
+/dev/block/loop7                                                 /data                    ext4     noatime,nosuid,nodev       latemount
 tmpfs                                                            /data                    tmpfs    nosuid,nodev,noatime,mode=0771,uid=1000,gid=1000       latemount
 /dev/block/bootdevice/by-name/misc                               /misc                    emmc     defaults           defaults
-/dev/block/bootdevice/by-name/modem                              /vendor/firmware_mnt     vfat     ro,shortname=lower,uid=1000,gid=1000,dmask=222,fmask=333,context=u:object_r:firmware_file:s0     wait,slotselect
-/dev/block/bootdevice/by-name/private                            /persist                 ext4     nosuid,nodev,barrier=1         wait
+# vendor_file, not stock's firmware_file: our sepolicy has no firmware_file
+# type (it comes from Qualcomm's device sepolicy), and the mount fails with it.
+/dev/block/bootdevice/by-name/modem                              /vendor/firmware_mnt     vfat     ro,shortname=lower,uid=1000,gid=1000,dmask=222,fmask=333,context=u:object_r:vendor_file:s0     wait,slotselect
+# BRING-UP: read-only so nothing can change the stock calibration on /persist.
+/dev/block/bootdevice/by-name/private                            /persist                 ext4     ro,nosuid,nodev,barrier=1         wait
 # BRING-UP: Meta's /vision (tracking data) left unmounted so nothing writes to it:
 # /dev/block/bootdevice/by-name/vision                             /vision                  ext4     noatime,nosuid,nodev,noauto_da_alloc        latemount,wait,check,formattable,fileencryption=ice
 /devices/soc/a800000.ssusb/a800000.dwc3/xhci-hcd.0.auto/usb*     auto                     auto     ro,defaults          voldmanaged=usb:auto

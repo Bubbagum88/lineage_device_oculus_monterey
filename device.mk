@@ -66,6 +66,21 @@ PRODUCT_PACKAGES += \
     libstagefright_softomx \
     libtinycompress
 
+# More libraries stock blobs need that the first build left out (found on the
+# device: CANNOT LINK and "failed to get mapper" in the boot logs).
+# mapper@2.0-impl-2.1: composer@2.1-service.monterey ("failed to create
+# composer resources", then SurfaceFlinger aborts); usb@1.x and thermal@2.0:
+# Meta's USB and thermal HALs; libaudioroute: audio.primary.msm8998;
+# libtinyxml: Meta's sensors/audio blobs.
+PRODUCT_PACKAGES += \
+    android.hardware.graphics.mapper@2.0-impl-2.1 \
+    android.hardware.thermal@2.0 \
+    android.hardware.usb@1.0 \
+    android.hardware.usb@1.1 \
+    android.hardware.usb@1.2 \
+    libaudioroute \
+    libtinyxml
+
 # Wi-Fi (see BoardConfig.mk)
 PRODUCT_PACKAGES += \
     hostapd \
@@ -79,8 +94,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_SHIPPING_API_LEVEL := 25
 
 # Health
-# Provided by the stock blob android.hardware.health@2.0-service.monterey;
-# health@2.1 does not exist in Android 10.
+# Meta's android.hardware.health@2.0-service.monterey aborts on LineageOS
+# ("Assertion failed: deviceTelemetryClient_.get() == nullptr": it needs
+# Meta's telemetry service, which we leave out on purpose), so it is not in
+# the blob list. healthd (IHealth/backup) provides health instead.
 
 # Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *
@@ -91,6 +108,7 @@ PRODUCT_CHARACTERISTICS := nosdcard
 # Rootdir
 PRODUCT_PACKAGES += \
     fstab.monterey \
+    lineage-ramdata.sh \
     init.monterey.rc \
     init.monterey.usb.rc \
     init.recovery.monterey.rc \

@@ -296,8 +296,12 @@ on post-fs
     # Start syncboss logging before syncboss starts
     start vendor.catty-1-0
 
-    # Start fw_init as soon as we can
-    start fw_init
+    # Meta's fw_init checks the SyncBoss (tracking MCU) firmware and flashes
+    # it when it decides to, over SPI or SWD. On LineageOS it hangs after
+    # "Checking update status" (test 3, 2026-12-14), so late-fs never got past
+    # the wait below. Stock keeps the MCU firmware current; don't run Meta's
+    # updater here.
+    # start fw_init
 
     wait_for_prop vendor.sys.listeners.registered true
 
@@ -321,8 +325,9 @@ on late-fs
     chown system graphics /sys/class/graphics/fb0/msm_cmd_autorefresh_en
     chmod 0664 /sys/class/graphics/fb0/msm_cmd_autorefresh_en
 
-    # Wait for syncboss to finish update before starting bootanim
-    wait_for_prop vendor.syncbosshal.fw_update_complete true
+    # fw_init (which sets this when its update check is done) is not run on
+    # LineageOS; see post-fs.
+    setprop vendor.syncbosshal.fw_update_complete true
 
     # Start bootanim and its dependencies
     start surfaceflinger
@@ -333,6 +338,9 @@ on late-fs
     start vendor.gralloc-2-0
 
     wait_for_prop hwservicemanager.ready true
+
+    # Bring-up: make the RAM-backed ext4 /data (see fstab.monterey).
+    exec u:r:su:s0 root root -- /system/bin/sh /system/bin/lineage-ramdata.sh
 
     # mount RW partitions which need run fsck
     mount_all fstab.${ro.hardware} --late
