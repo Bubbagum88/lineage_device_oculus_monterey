@@ -5,16 +5,16 @@ An attempt to run LineageOS on the original Oculus Quest (2019, codename
 tree: the build configuration that tells LineageOS how to build for this
 headset.
 
-> **Status: experimental, boots, VR bring-up in progress.** LineageOS 17.1 boots
-> on slot b of a Quest 1 to the UI with GPU, a persistent `/data`, a stereo boot
-> animation and fan control. Meta's tracking service runs on it: head tracking is
-> valid, and the Touch controllers pair and track (after a manual service restart;
-> cold-boot start is not solved). An open-source OpenXR runtime (Monado) loads and
-> `hello_xr` reaches the focused state, but **nothing is drawn in the lenses yet**.
-> The working image is still the built Lineage image patched with `debugfs`
-> (`tools/bringup/`), not built end to end from this tree. All of the above was seen
-> on one headset by the maintainers; none of it is a release.
-> Start with [docs/DEV-PREVIEW.md](docs/DEV-PREVIEW.md), then [vr-build/](vr-build/).
+> **Status: experimental, boots, VR running in a first form.** LineageOS 17.1
+> boots on slot b of a Quest 1 to the UI with GPU, a persistent `/data`, a stereo
+> boot animation and fan control. Meta's tracking service runs on it: head and both
+> Touch controllers are tracked (controllers need a manual service restart; cold-boot
+> start is not solved). An open-source OpenXR runtime (Monado) draws: Betta Home
+> renders upright at about 72 Hz in the lenses with controllers and pointer lasers
+> shown, though some frames slip (seen on the headset 2026-12-15). The working image
+> is still the built Lineage image patched with `debugfs` (`tools/bringup/`), not built end
+> to end from this tree. All of this was seen on one headset by the maintainers; none
+> of it is a release. Start with [docs/DEV-PREVIEW.md](docs/DEV-PREVIEW.md), then [vr-build/](vr-build/).
 
 ## Where to read next
 
@@ -46,12 +46,13 @@ how it boots: Android 14 dropped support for legacy system-as-root.
 | Boot | Boots to the UI on slot b in about 36 s (patched bring-up image; five cold boots checked 2026-12-15) |
 | Display, GPU | Work: Adreno 540 GLES 3.2, UI, stereo boot animation. The panel needs a 180 degree rotation (applied in the image) |
 | Fan | Kernel-controlled, works (about 1950 rpm idle). A user setting needs a kernel change |
-| Wi-Fi, audio, Bluetooth, USB networking | Untested here |
+| adb | adbd listens on port 5555; connecting over Wi-Fi is untested |
+| Wi-Fi, audio, Bluetooth | Untested here |
 | /data | A file-backed ext4 image on the shared userdata partition (persists across reboots; stock data is untouched). RAM fallback if it is missing |
 | Meta libutils/liblog | Meta's display blobs need Meta's `libutils`/`liblog` (StaticString16, `__android_log_buf_assert`). The test images used Meta's copies; a source fix (libutils patch) is still to do |
 | SELinux | No policy yet; permissive for bring-up (userdebug builds only) |
-| Head and controller tracking | Via Meta's tracking service plus our stand-ins (`tools/ovrstub`, `q1posed` in the Monado fork): head valid on every cold boot; controllers pair and track only after a manual service restart (cold-boot start unsolved) |
-| OpenXR (Monado), VR compositor | Runtime loads and `hello_xr` reaches FOCUSED; no frame visible yet. Betta Home is the planned shell |
+| Head and controller tracking | Via Meta's tracking service plus our stand-ins (`tools/ovrstub`, `q1posed` in the Monado fork): head valid on every cold boot; head and both controllers tracked in Betta Home. Controllers need a manual service restart after a cold boot (unsolved) |
+| OpenXR (Monado), VR compositor | Betta Home renders upright at about 72 Hz with controllers and lasers drawn; some frames slip. Controller buttons, hand tracking and VR apps other than Betta Home are untested |
 
 ## Device facts
 
