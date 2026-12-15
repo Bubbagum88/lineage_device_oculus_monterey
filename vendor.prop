@@ -83,7 +83,8 @@ persist.vendor.ssr.restart_level=ALL_ENABLE
 ro.carrier=unknown
 ro.config.alarm_alert=Alarm_Classic.ogg
 ro.config.notification_sound=OnTheHunt.ogg
-ro.control_privapp_permissions=enforce
+# ro.control_privapp_permissions=enforce (stock) left out: Lineage's priv-apps
+# would need a complete allowlist first, and an incomplete one stops boot.
 ro.logd.size.stats=64K
 ro.oculus.sysimg.ver=1596585601
 ro.ovr.os.api.version=129

@@ -121,8 +121,17 @@ WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Properties
+# Without the split flag the build silently drops vendor.prop: the first boot
+# images had none of these props, and Meta's sensors HAL aborted ("Invalid
+# HalType") with no persist.vendor.camera.hal, so system_server waited forever.
+BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
+
+# Root folders and links stock has. fstab mounts /persist there, and ueventd
+# looks for firmware in /firmware/image (GPU zap shader a540_zap, modem).
+BOARD_ROOT_EXTRA_FOLDERS := persist
+BOARD_ROOT_EXTRA_SYMLINKS := /vendor/firmware_mnt:/firmware
 
 # Recovery
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/fstab.monterey

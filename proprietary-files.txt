@@ -189,9 +189,6 @@ vendor/lib/hw/gatekeeper.msm8998.so
 vendor/lib64/hw/gatekeeper.msm8998.so
 
 # Health
-vendor/bin/hw/android.hardware.health@2.0-service.monterey
-vendor/etc/init/android.hardware.health@2.0-service.monterey.rc
-vendor/etc/vintf/manifest/android.hardware.health@2.0-service.monterey.xml
 vendor/lib/libosutils.so
 vendor/lib64/libhealthbattery.so
 vendor/lib64/libhealthstorage.so

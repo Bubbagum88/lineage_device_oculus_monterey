@@ -58,3 +58,10 @@ LOCAL_MODULE_PATH  := $(TARGET_ROOT_OUT)
 include $(BUILD_PREBUILT)
 
 
+
+include $(CLEAR_VARS)
+LOCAL_MODULE       := lineage-ramdata.sh
+LOCAL_MODULE_TAGS  := optional
+LOCAL_MODULE_CLASS := EXECUTABLES
+LOCAL_SRC_FILES    := bin/lineage-ramdata.sh
+include $(BUILD_PREBUILT)
