@@ -25,11 +25,26 @@
 int main(int argc, char **argv) {
     char req[BETTA_ROOTD_MAX_REQUEST];
     size_t len = 0;
-    for (int i = 1; i < argc; i++) {
-        size_t n = strlen(argv[i]) + 1;
-        if (len + n > sizeof(req)) { fprintf(stderr, "su: arguments too long\n"); return 1; }
-        memcpy(req + len, argv[i], n);
-        len += n;
+    if (argc > 2 && !strcmp(argv[1], "-c")) {
+        /* `su -c a b c` means `su -c "a b c"`, as in other su implementations
+         * (adb shell and PowerShell both drop inner quotes). */
+        memcpy(req, "-c", 3);
+        len = 3;
+        for (int i = 2; i < argc; i++) {
+            size_t n = strlen(argv[i]);
+            if (len + n + 2 > sizeof(req)) { fprintf(stderr, "su: arguments too long\n"); return 1; }
+            if (i > 2) req[len++] = ' ';
+            memcpy(req + len, argv[i], n);
+            len += n;
+        }
+        req[len++] = 0;
+    } else {
+        for (int i = 1; i < argc; i++) {
+            size_t n = strlen(argv[i]) + 1;
+            if (len + n > sizeof(req)) { fprintf(stderr, "su: arguments too long\n"); return 1; }
+            memcpy(req + len, argv[i], n);
+            len += n;
+        }
     }
 
     int fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
