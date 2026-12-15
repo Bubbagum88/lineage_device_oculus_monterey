@@ -1,0 +1,10 @@
+# WORKAROUND (test 38): trackingservice only picks up controllers that are connected
+# when it starts. track_watch.sh restarts it once when the SyncBoss HAL reports more
+# connected controllers than it lists. Real cause still open (see CHANGES-tracking.md).
+service trk_watch /system/bin/sh /system/bin/track_watch.sh
+    disabled
+    user root
+    group root
+
+on property:init.svc.trackingservice=running
+    start trk_watch

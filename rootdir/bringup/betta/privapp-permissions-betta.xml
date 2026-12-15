@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/lineage-image.sh from the APK: every permission it asks for. -->
+<permissions>
+    <privapp-permissions package="io.github.bubbagum88.betta">
+        <permission name="android.permission.ACCESS_NETWORK_STATE"/>
+        <permission name="android.permission.ACCESS_WIFI_STATE"/>
+        <permission name="android.permission.BLUETOOTH"/>
+        <permission name="android.permission.PACKAGE_USAGE_STATS"/>
+        <permission name="android.permission.READ_EXTERNAL_STORAGE"/>
+        <permission name="android.permission.REQUEST_DELETE_PACKAGES"/>
+        <permission name="android.permission.WRITE_SETTINGS"/>
+        <permission name="com.oculus.permission.HAND_TRACKING"/>
+        <permission name="org.khronos.openxr.permission.OPENXR"/>
+        <permission name="org.khronos.openxr.permission.OPENXR_SYSTEM"/>
+    </privapp-permissions>
+</permissions>
