@@ -123,6 +123,9 @@ PRODUCT_PACKAGES += \
     init.recovery.oculus.rc \
     ueventd.monterey.rc
 
+# Tracking bring-up init files and scripts (opt-in: MONTEREY_VR_STACK=true, see vr-tracking.mk)
+$(call inherit-product, $(LOCAL_PATH)/vr-tracking.mk)
+
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)

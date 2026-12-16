@@ -9,7 +9,7 @@ HAND = done by hand on a running headset (not in any image).
 | Test | Change | Status |
 |---|---|---|
 | 23 | /system/bin/trackingservice, trackingservice.rc (setenv LD_LIBRARY_PATH + LD_PRELOAD), 25 Meta libs in /system/lib64/oculus-tracking, libtrackshim.so | IMAGE |
-| 24 | ro.surface_flinger.primary_display_orientation=ORIENTATION_180 in vendor build.prop | IMAGE |
+| 24 | ro.surface_flinger.primary_display_orientation=ORIENTATION_180 in vendor build.prop | IMAGE + TREE (`vendor.prop`, untested as a build) |
 | 24 | betta_rootd, su, rc, conf | TREE (PR 20 + later commits) |
 | 24 | cameramuxmodeservice + rc + /system/etc/cameramuxmode/config.json | IMAGE |
 | 24 | wrappers for pairing_ctl, trackinginterface_cli, controller_input_settings | IMAGE |
@@ -45,6 +45,7 @@ line) gets a row here with status HAND when tried and TREE once committed.
 | loop | Lock screen off: `locksettings set-disabled true`, `settings put secure lockscreen.disabled 1`, `settings put system screen_off_timeout 2147483647`, `svc power stayon true` (stay_on_while_plugged_in 7). Tree: `overlay/` sets config_disableLockscreenByDefault | HAND + TREE (overlay UNTESTED) |
 | loop | Betta r304 to r316 installed with `adb install -r` (debug key). Betta set as home live: `cmd package set-home-activity io.github.bubbagum88.betta/io.github.bubbagum88.questshell.HomeSlot` (revert `com.android.launcher3/.lineage.LineageLauncher`) | HAND |
 | loop | OpenXR registration files (`active_runtime.json`, `public.libraries-monado.txt`, privapp permissions for Monado and Betta) installed by `vr-runtime.mk` (opt-in `MONTEREY_VR_STACK=true`) | TREE (untested as a build) |
+| loop | `track_watch.sh` publishes `vendor.q1.tracking.state` / `vendor.q1.tracking.controllers`; init files and scripts installed by `vr-tracking.mk` (opt-in `MONTEREY_VR_STACK=true`) | TREE (host-tested with fake tools; not run on a headset) |
 
 Not in the tree on purpose: Monado/Betta APKs and libs (hashes above), Meta binaries.
 Open: health HAL aborts every 5 s (needs the telemetry stub), calibrationserver.rc `shutdown delayed 5` parse error, ovrstub.log never created, SELinux still permissive.

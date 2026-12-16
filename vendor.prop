@@ -57,6 +57,9 @@ vendor.qcom.bluetooth.soc=cherokee
 persist.vendor.camera.hal=qcamera
 
 # Display
+# The panel is mounted upside down: SurfaceFlinger rotates everything by 180 degrees.
+# This line is the single owner of that rotation (see vr-build/ARCHITECTURE.md, Display).
+ro.surface_flinger.primary_display_orientation=ORIENTATION_180
 vendor.display.cac_offset_x_scale=0.05027
 vendor.display.cac_offset_y_scale=-0.04121
 vendor.display.cac_scale_blue=0.990

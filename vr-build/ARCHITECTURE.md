@@ -63,8 +63,15 @@ focus events. Seen: hello_xr reached FOCUSED. Not seen: Home on Monado; no contr
 (`/system/etc/betta_rootd.conf`). Commands today: fan RPM, pairing, backlight, LED, root-access flag.
 Built; not seen working end to end.
 
-**Display (L1 to L3).** The panel is 2880x1600 at 72 Hz and currently needs ORIENTATION_180. Who applies
-it (SurfaceFlinger or the compositor) is not settled, see leak 4.
+**Display (L1 to L3).** The panel is 2880x1600 at 72 Hz and is mounted upside down. **SurfaceFlinger owns
+the rotation**: `ro.surface_flinger.primary_display_orientation=ORIENTATION_180` in this tree's `vendor.prop`
+(seen on the headset: the UI is upright with it, test 24). Everything that goes through SurfaceFlinger (Betta's flat
+screens, any 2D app, a runtime that draws into a normal surface) is therefore already right and must not rotate
+again. A compositor that writes panel pixels in the panel's own orientation has to undo that rotation exactly once,
+and that compensation belongs in the headset-specific driver (`quest1_hmd`), not in the generic compositor or in
+Betta. Monado drop 11 did this by flipping the picture (seen: it showed upright after). If the property is ever
+removed or changed, the driver's compensation has to change with it; suggested follow-up for the Monado fork: read
+the property instead of hard-coding the flip.
 
 ## 3. What it takes to swap a layer
 
@@ -101,9 +108,8 @@ blobs are Android 10, so L1 needs shims. L2 to L4 are APKs and daemons and shoul
    slots; Betta reads C3 or an equivalent root-helper command that does not name Meta tools.
 3. **Hard-coded path.** `/dev/q1track/poses` is baked into driver and daemon (env override exists).
    Permissions were wrong once because of init's umask; the daemon, not the runtime, must own the mode.
-4. **Display orientation has no owner.** The runtime's compositor and SurfaceFlinger both could apply the
-   180 degree rotation. If both or neither do, the image is wrong. Decide where it lives (suggest:
-   SurfaceFlinger/device tree, so every runtime and shell gets it).
+4. **Display orientation**: owner decided and now in the tree (SurfaceFlinger, see Display above). Remaining
+   leak: the Monado driver's compensating flip is hard-coded, not tied to the property.
 5. **Headset facts inside the runtime driver.** Lens numbers and panel geometry live in the quest1 driver
    and some come from Meta's stock calibration (`/persist`). Good for a per-headset layer, but there is
    no separate "headset description" file other drivers could share.
@@ -117,8 +123,13 @@ blobs are Android 10, so L1 needs shims. L2 to L4 are APKs and daemons and shoul
    Monado APK and `libopenxr.monado.so` (built in monado-quest1) and Betta's APK; swapping the runtime means
    changing those two files plus the library, not rebuilding Betta.
 8. **Start-order coupling.** calibrationserver, then trackingservice, then q1posed, then Monado, then Betta.
-   On a cold boot controllers come up "None connected" (seen, cause unknown). The contract gives no
-   "tracking ready" signal beyond `seq` and `update_ns` staleness in C3.
+   On a cold boot controllers come up "None connected" (seen, cause unknown; trk_watch restarts the service as a
+   workaround). Layers used to have only C3's `update_ns` staleness to go on. Now `trk_watch` publishes
+   `vendor.q1.tracking.state` (`waiting`, `restarting`, `ready`, `no_calibration`) and `vendor.q1.tracking.controllers`
+   (how many controllers trackingservice lists). A layer waits on `ready` (init trigger
+   `on property:vendor.q1.tracking.state=ready`, or `getprop`) instead of a timer. Not yet: C3 itself has no state
+   field, so a tracking source other than Meta's has to set these properties itself (or C3 gets a field later), and the
+   properties need SELinux property_contexts once the policy stops being permissive.
 9. **Betta's requirements shaped the runtime.** GLES and quad layers became the compositor's MVP. That is
    a legitimate C4 requirement, but it should be a written list (section 2), not an assumption.
 10. **No version negotiation.** C3 has `version` but readers have no fallback; C5 has none at all.
@@ -128,6 +139,6 @@ blobs are Android 10, so L1 needs shims. L2 to L4 are APKs and daemons and shoul
 ## 5. Suggested next steps (small, each its own PR)
 * Document the C3 header as the spec of record and add a reader-side test (seqlock, staleness).
 * Make q1posed fill the controller slots; move Betta's button popup to C3.
-* Decide display orientation ownership (leak 4).
+* Monado driver: derive the display flip from `ro.surface_flinger.primary_display_orientation` (leak 4).
 * Betta: a platform-helper interface, with the Quest 1 / Lineage implementation behind it.
-* Add a tracking-ready signal to C3 (e.g. `update_ns` plus a state field) and use it for start order.
+* Make Monado and Betta wait on `vendor.q1.tracking.state=ready` instead of timers; give C3 a state field so non-Meta sources can signal too.
