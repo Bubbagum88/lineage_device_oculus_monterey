@@ -120,8 +120,13 @@ blobs are Android 10, so L1 needs shims. L2 to L4 are APKs and daemons and shoul
    (`active_runtime.json`, `public.libraries-*.txt`, priv-app permission file). Swapping the runtime means
    rebuilding or re-patching the system image; no installable-broker route was found working.
 8. **Start-order coupling.** calibrationserver, then trackingservice, then q1posed, then Monado, then Betta.
-   On a cold boot controllers come up "None connected" (seen, cause unknown). The contract gives no
-   "tracking ready" signal beyond `seq` and `update_ns` staleness in C3.
+   On a cold boot controllers come up "None connected" (seen, cause unknown; trk_watch restarts the service as a
+   workaround). Layers used to have only C3's `update_ns` staleness to go on. Now `trk_watch` publishes
+   `vendor.q1.tracking.state` (`waiting`, `restarting`, `ready`, `no_calibration`) and `vendor.q1.tracking.controllers`
+   (how many controllers trackingservice lists). A layer waits on `ready` (init trigger
+   `on property:vendor.q1.tracking.state=ready`, or `getprop`) instead of a timer. Not yet: C3 itself has no state
+   field, so a tracking source other than Meta's has to set these properties itself (or C3 gets a field later), and the
+   properties need SELinux property_contexts once the policy stops being permissive.
 9. **Betta's requirements shaped the runtime.** GLES and quad layers became the compositor's MVP. That is
    a legitimate C4 requirement, but it should be a written list (section 2), not an assumption.
 10. **No version negotiation.** C3 has `version` but readers have no fallback; C5 has none at all.
@@ -133,4 +138,4 @@ blobs are Android 10, so L1 needs shims. L2 to L4 are APKs and daemons and shoul
 * Make q1posed fill the controller slots; move Betta's button popup to C3.
 * Monado driver: derive the display flip from `ro.surface_flinger.primary_display_orientation` (leak 4).
 * Betta: a platform-helper interface, with the Quest 1 / Lineage implementation behind it.
-* Add a tracking-ready signal to C3 (e.g. `update_ns` plus a state field) and use it for start order.
+* Make Monado and Betta wait on `vendor.q1.tracking.state=ready` instead of timers; give C3 a state field so non-Meta sources can signal too.
