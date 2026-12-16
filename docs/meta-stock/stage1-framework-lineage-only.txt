@@ -1,0 +1,14 @@
+/system/framework/oat/arm/telecom.odex
+/system/framework/oat/arm/telecom.vdex
+/system/framework/oat/arm/vr.odex
+/system/framework/oat/arm/vr.vdex
+/system/framework/oat/arm64/org.lineageos.platform.odex
+/system/framework/oat/arm64/org.lineageos.platform.vdex
+/system/framework/oat/arm64/telecom.odex
+/system/framework/oat/arm64/telecom.vdex
+/system/framework/oat/arm64/vr.odex
+/system/framework/oat/arm64/vr.vdex
+/system/framework/org.lineageos.platform-res.apk
+/system/framework/org.lineageos.platform.jar
+/system/framework/telecom.jar
+/system/framework/vr.jar
