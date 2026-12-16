@@ -22,3 +22,19 @@ non-vndk/apex/vendor stock-only paths: Meta apps, daemons, libs, rc files; later
 ## Stages
 1. framework only (this); 2. native daemons + libs + rc (tracking stack already present, keep);
 3. VrDriver + VrShell + SystemUX + Guardian + OCMS/Horizon; 4. remove Monado/Betta/ovrstub.
+
+## Classpath (read from /init.environ.rc at the image root, 2026-12-16, by the bring-up thread)
+Stock BOOTCLASSPATH = runtime jars : F/com.oculus.os.platform.jar : F/framework.jar : F/ext.jar :
+telephony-common : voip-common : ims-common : android.test.base : conscrypt : updatable-media.
+Test38 = same minus com.oculus.os.platform.jar.
+Stock SYSTEMSERVERCLASSPATH = F/oculus-system-services.jar : services.jar : ethernet-service.jar :
+wifi-service.jar : com.android.location.provider.jar.
+Test38 = F/org.lineageos.platform.jar : services.jar : ethernet-service : wifi-service : location.provider.
+(F = /system/framework. DEX2OATBOOTCLASSPATH = BOOTCLASSPATH minus the two apex jars at the end.)
+
+Stage 1 edit: in test38's /init.environ.rc set BOOTCLASSPATH and SYSTEMSERVERCLASSPATH (and the
+DEX2OAT variant) to stock's lines. org.lineageos.platform.jar stays on disk but leaves
+SYSTEMSERVERCLASSPATH, so Lineage's own services are not loaded against Meta's framework;
+Lineage apps that need them may crash (accepted by isaac, 2026-12-15).
+Write method: debugfs (the PC "VM" used for tests 3-38 per the bring-up handoff). The PC has no
+WSL or debugfs; the ext4 reader used for read-only listing cannot write.
