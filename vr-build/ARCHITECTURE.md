@@ -117,8 +117,11 @@ blobs are Android 10, so L1 needs shims. L2 to L4 are APKs and daemons and shoul
    are headset-specific and live in the shell app, and the stock flavor uses Meta's `oculuspreferences`
    for similar jobs. A "platform helper" interface in Betta would let another headset supply its own.
 7. **Runtime packaging is part of the OS image.** The loader finds the runtime only in `/system`
-   (`active_runtime.json`, `public.libraries-*.txt`, priv-app permission file). Swapping the runtime means
-   rebuilding or re-patching the system image; no installable-broker route was found working.
+   (`active_runtime.json`, `public.libraries-*.txt`, priv-app permission file); no installable-broker route was found
+   working. This cannot move out of `/system`, but the registration files now come from this tree (`vr-runtime.mk`,
+   opt-in `MONTEREY_VR_STACK=true`) instead of being patched into the image by hand. Still outside the tree: the
+   Monado APK and `libopenxr.monado.so` (built in monado-quest1) and Betta's APK; swapping the runtime means
+   changing those two files plus the library, not rebuilding Betta.
 8. **Start-order coupling.** calibrationserver, then trackingservice, then q1posed, then Monado, then Betta.
    On a cold boot controllers come up "None connected" (seen, cause unknown; trk_watch restarts the service as a
    workaround). Layers used to have only C3's `update_ns` staleness to go on. Now `trk_watch` publishes
