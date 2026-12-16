@@ -9,7 +9,7 @@ HAND = done by hand on a running headset (not in any image).
 | Test | Change | Status |
 |---|---|---|
 | 23 | /system/bin/trackingservice, trackingservice.rc (setenv LD_LIBRARY_PATH + LD_PRELOAD), 25 Meta libs in /system/lib64/oculus-tracking, libtrackshim.so | IMAGE |
-| 24 | ro.surface_flinger.primary_display_orientation=ORIENTATION_180 in vendor build.prop | IMAGE |
+| 24 | ro.surface_flinger.primary_display_orientation=ORIENTATION_180 in vendor build.prop | IMAGE + TREE (`vendor.prop`, untested as a build) |
 | 24 | betta_rootd, su, rc, conf | TREE (PR 20 + later commits) |
 | 24 | cameramuxmodeservice + rc + /system/etc/cameramuxmode/config.json | IMAGE |
 | 24 | wrappers for pairing_ctl, trackinginterface_cli, controller_input_settings | IMAGE |
