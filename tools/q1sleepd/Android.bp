@@ -1,0 +1,13 @@
+cc_binary {
+    name: "q1sleepd",
+    srcs: ["q1sleepd.cpp", "q1sleep_sm.c"],
+    cflags: ["-Wall", "-Wextra", "-Wno-unused-parameter"],
+    shared_libs: ["libhidlbase", "libhwbinder", "libutils", "libcutils", "liblog",
+                  "android.hidl.base@1.0", "android.hidl.manager@1.0"],
+    init_rc: ["q1sleepd.rc"],
+}
+
+cc_test_host {
+    name: "q1sleep_sm_test",
+    srcs: ["test_sm.c", "q1sleep_sm.c"],
+}
