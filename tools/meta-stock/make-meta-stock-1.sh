@@ -26,5 +26,26 @@ for f in $(cat docs/meta-stock/stage1-framework-replace.txt docs/meta-stock/stag
   echo "sif $f mode 0100644" >> "$WORK/write.cmds"
 done
 debugfs -w -f "$WORK/write.cmds" "$OUT" >/dev/null
+# 3. classpath: take the three export lines from STOCK's /init.environ.rc, keep the rest of the base's file
+debugfs -R "dump -p /init.environ.rc $WORK/env.stock" "$STOCK" >/dev/null
+debugfs -R "dump -p /init.environ.rc $WORK/env.base" "$OUT" >/dev/null
+python3 - "$WORK/env.stock" "$WORK/env.base" "$WORK/env.new" <<'PY'
+import re,sys
+stock=open(sys.argv[1]).read().splitlines(); base=open(sys.argv[2]).read().splitlines()
+keys=("BOOTCLASSPATH","DEX2OATBOOTCLASSPATH","SYSTEMSERVERCLASSPATH")
+def pick(k):
+    for l in stock:
+        if re.match(r"\s*export\s+%s\s"%k,l): return l
+    sys.exit("missing "+k+" in stock")
+new={k:pick(k) for k in keys}
+out=[]
+for l in base:
+    m=re.match(r"\s*export\s+(\w+)\s",l)
+    out.append(new[m.group(1)] if m and m.group(1) in new else l)
+open(sys.argv[3],"w").write("\n".join(out)+"\n")
+PY
+debugfs -w -R "rm /init.environ.rc" "$OUT" >/dev/null
+debugfs -w -R "write $WORK/env.new /init.environ.rc" "$OUT" >/dev/null
+debugfs -w -R "sif /init.environ.rc mode 0100750" "$OUT" >/dev/null
 e2fsck -fn "$OUT" || true
 sha256sum "$OUT"
