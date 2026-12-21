@@ -5,16 +5,70 @@ An attempt to run LineageOS on the original Oculus Quest (2019, codename
 tree: the build configuration that tells LineageOS how to build for this
 headset.
 
-> **Status: experimental, boots, VR running in a first form.** LineageOS 17.1
-> boots on slot b of a Quest 1 to the UI with GPU, a persistent `/data`, a stereo
-> boot animation and fan control. Meta's tracking service runs on it: head and both
-> Touch controllers are tracked (controllers need a manual service restart; cold-boot
-> start is not solved). An open-source OpenXR runtime (Monado) draws: Betta Home
-> renders upright at about 72 Hz in the lenses with controllers and pointer lasers
-> shown, though some frames slip (seen on the headset 2026-12-15). The working image
-> is still the built Lineage image patched with `debugfs` (`tools/bringup/`), not built end
-> to end from this tree. All of this was seen on one headset by the maintainers; none
-> of it is a release. Start with [docs/DEV-PREVIEW.md](docs/DEV-PREVIEW.md), then [vr-build/](vr-build/).
+> **Status: experimental, not a release.** This branch (`meta-stock-vr`) runs
+> **Meta's own stock VR stack** (VrShell, SystemUX, tracking service, Guardian) on
+> LineageOS 17.1 in slot b of a Quest 1. It is a hand-patched image, not built end to
+> end from this tree, and every result below comes from one headset. Each item says
+> how well it is known: **seen** (the maintainer saw it on the headset), **logs**
+> (measured in a log pull), or **guess** (not verified). Image numbers are
+> `meta-stock-N`; the newest flashed image is 28. Details: [docs/meta-stock/](docs/meta-stock/PLAN.md).
+> A separate track runs the open-source Monado runtime and Betta Home instead of Meta's
+> shell (see "Monado track" below); start with [docs/DEV-PREVIEW.md](docs/DEV-PREVIEW.md) and [vr-build/](vr-build/).
+
+## Meta stock VR on Lineage: status on image 28
+
+| Item | State | Evidence |
+|---|---|---|
+| Boot to Meta's VR Home on slot b | Works | seen |
+| Head tracking | Works on cold boot | seen, logs |
+| Controllers | Come up with Meta's stock start order and no restart (the old manual service restart is gone). A controller with a dead battery is simply not listed | seen |
+| Keyboard | Meta's keyboard appears | seen |
+| Passthrough (camera view) | Works through Meta's quick settings, no wrapper, no patch | seen |
+| Wi-Fi, internet | Works. Reachability of Meta's server host over TLS checked (HTTP status only, no sign-in) | seen, logs |
+| Wi-Fi P2P retry loop | Fixed on image 28 by swapping in the stock Wi-Fi file set (Lineage's `wpa_supplicant` lacked the vendor interface Meta's Wi-Fi service needs). Before the fix: wifi processes burned hundreds of CPU-minutes and the headset stuttered after many hours | logs |
+| Load on a 3.5 h run | Load average about 4.6 (image 25 at 21 h: about 9.7). Long-hours stutter on 28 not retested | logs |
+| Screenshots | Work with `persist.oculus.disableProtected=1` | seen, logs |
+| `/data` | A file-backed ext4 image on the shared userdata partition (persists); an older note saying "RAM disk" is out of date | logs |
+| Audio, Bluetooth (beyond adapter start), battery, sleep, thermal over time | Not assessed | none |
+| Meta account sign-in, device registration, default app pulls, Store, casting | Not tested. Do not sign in with an account until the remote-wipe service has been read (a wipe request from the account might act on this slot; guess) | none |
+
+### Open problems
+
+- **Guardian setup never starts.** The tile click gives only a force-show; the state machine stays `NotInSetup` and the VrShell setup flag stays false. Decomp and probes are in [docs/meta-stock/](docs/meta-stock/) notes; cause not found.
+- **First-time setup (NUX) back-fill never completes.** VrShell waits for `first_time_nux_backfill_complete`, which Meta's NuxOta app writes. NuxOta is not registered on 28 because it is still signed with Meta's platform key while the other system-uid apps are re-signed with the public AOSP test key (guess: pm rejects the shared-uid mismatch). Image 30 re-signs it; built, not flashed.
+- **`calibrationserver` aborts** now and then: `/persist` is read-only here, so it cannot write online calibration. Effect on tracking accuracy unknown.
+- **Sensor FIFO / SPI**: the syncboss SPI thread uses about a third of a core, with occasional "Bad magic" and FIFO-full messages (cause unknown).
+- **Guardian reports `memoryPressure=Critical`** all the time (3.9 GB RAM, no swap use); harm unknown.
+- **One headset only.** Nothing here is checked on a second unit.
+
+### Workarounds still in the image (to be removed or proven needed)
+
+| Workaround | Why it is there |
+|---|---|
+| Debug root (`betta_rootd`, adbd from a diag script) | adb root wedged adbd; real fix owed |
+| SELinux permissive | No Meta-compatible policy yet |
+| `zygote64_32` | Matches Meta's 32-bit VrShell |
+| Health HAL, charger and USB HAL services disabled or stubbed | Not working on this base yet |
+| Lineage boot animation (made closer together) | Meta's own boot animation service is replaced; decision by the maintainer |
+| Diagnostic services (`meta20-diag`, selftest) | Test images only; a release drops them |
+
+### Corrections to older text
+
+Older versions of this README said there was no tracking, that controllers needed a
+manual restart, and that Wi-Fi/audio/Bluetooth were unverified. Tracking and
+controllers now work without a restart (above); audio and Bluetooth remain unassessed.
+
+## Monado track
+
+LineageOS 17.1
+boots on slot b of a Quest 1 to the UI with GPU, a persistent `/data`, a stereo
+boot animation and fan control. Meta's tracking service runs on it: head and both
+Touch controllers are tracked (on these Monado-track images the controllers needed a manual service restart after a cold boot when last tested). An open-source OpenXR runtime (Monado) draws: Betta Home
+renders upright at about 72 Hz in the lenses with controllers and pointer lasers
+shown, though some frames slip (seen on the headset 2026-12-15). The working image
+is still the built Lineage image patched with `debugfs` (`tools/bringup/`), not built end
+to end from this tree. All of this was seen on one headset by the maintainers; none
+of it is a release. Start with [docs/DEV-PREVIEW.md](docs/DEV-PREVIEW.md), then [vr-build/](vr-build/).
 
 ## Where to read next
 
@@ -47,11 +101,11 @@ how it boots: Android 14 dropped support for legacy system-as-root.
 | Display, GPU | Work: Adreno 540 GLES 3.2, UI, stereo boot animation. The panel needs a 180 degree rotation (applied in the image) |
 | Fan | Kernel-controlled, works (about 1950 rpm idle). A user setting needs a kernel change |
 | adb | adbd listens on port 5555; connecting over Wi-Fi is untested |
-| Wi-Fi, audio, Bluetooth | Untested here |
+| Wi-Fi, audio, Bluetooth | Wi-Fi works on the Meta stock images (see above); audio and Bluetooth untested |
 | /data | A file-backed ext4 image on the shared userdata partition (persists across reboots; stock data is untouched). RAM fallback if it is missing |
 | Meta libutils/liblog | Meta's display blobs need Meta's `libutils`/`liblog` (StaticString16, `__android_log_buf_assert`). The test images used Meta's copies; a source fix (libutils patch) is still to do |
 | SELinux | No policy yet; permissive for bring-up (userdebug builds only) |
-| Head and controller tracking | Via Meta's tracking service plus our stand-ins (`tools/ovrstub`, `q1posed` in the Monado fork): head valid on every cold boot; head and both controllers tracked in Betta Home. Controllers need a manual service restart after a cold boot (unsolved) |
+| Head and controller tracking | Via Meta's tracking service plus our stand-ins (`tools/ovrstub`, `q1posed` in the Monado fork): head valid on every cold boot; head and both controllers tracked in Betta Home. On the Monado track, controllers still needed a manual service restart after a cold boot when last tested; the Meta stock images no longer do |
 | OpenXR (Monado), VR compositor | Betta Home renders upright at about 72 Hz with controllers and lasers drawn; some frames slip. Controller buttons, hand tracking and VR apps other than Betta Home are untested |
 
 ## Device facts
