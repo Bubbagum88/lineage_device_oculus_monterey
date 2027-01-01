@@ -1,27 +1,31 @@
 <!-- DRAFT. Not announced anywhere. Before posting: add the download link and full checksums,
 and confirm the files listed under "Get it" are the ones uploaded. -->
 
-# 🎉🥽 The original Quest now runs Meta's VR on LineageOS! 🚀
+# 🚀🎉 META'S VR ON LINEAGEOS FOR THE ORIGINAL QUEST IS HERE!!! 🥽🔥
 
-✨ Your 2019 Quest (`monterey`) can now boot **LineageOS 17.1** with Meta's own v50 VR stack on top:
-VrShell, SystemUX, tracking and Guardian. It comes as a **prebuilt image**, so there's nothing to
-compile. 🙌 It lives in slot b and your stock system stays in slot a. Use it as a base and build on it! 🛠️
+The 2019 Quest (`monterey`) now boots **LineageOS 17.1** with Meta's own v50 VR stack on top, as a
+**prebuilt image** you can flash. 🙌 It lives in slot b, your stock system stays in slot a, and it's
+yours to build on. 🛠️
 
-🧪 This is a **developer preview**. **Sign-in doesn't work properly yet and the app library stays
-empty.** Everything below was seen on one headset.
+🧪 It's a **developer preview**: **sign-in doesn't work properly yet and the app library stays empty.**
 
-## ✅ What works
+## ✨ Key features
 
-| Seen on image 31 | Note |
-|---|---|
-| 🏠 Boot to Meta's VR Home | |
-| 🎮 Head tracking and both controllers | |
-| ⌨️ Shell bar, Meta's keyboard, passthrough | |
-| 🛡️ Guardian setup | Tested with setup skipped, which needs one extra flag (see the findings doc) |
-| 📶 Wi-Fi, sound after sleep, sleep and power menu | |
-| 📸 Screenshots | Relies on a debug property the image sets |
-| 🕹️ Apps and games | From earlier bring-up tests |
-| 🆕 Meta's real first-time setup on a blank `/data` | Runs through like a normal headset |
+Seen on one headset, image 31:
+
+- 🏠 **Meta's VR Home** with head tracking and **both controllers**
+- 🆕 **Meta's real first-time setup** on a blank `/data`, like a normal headset
+- ⌨️ Shell bar, Meta's keyboard and **passthrough**
+- 🛡️ Guardian setup (tested with setup skipped, which needs [one extra flag](STRUGGLES.md))
+- 📶 Wi-Fi, sound after sleep, sleep and power menu, screenshots
+- 🕹️ Apps and games (from earlier bring-up tests)
+
+## 🔗 Links
+
+- 📦 **Download:** link to be added (`meta-stock-31-system.img`, `lineage-boot.img`,
+  `lineage-make-data.sh`). **SHA-256:** to be added.
+- 💻 **Source:** https://github.com/Bubbagum88/lineage_device_oculus_monterey
+- 🔍 **The story, errors and log lines:** [what went wrong and how we found it](STRUGGLES.md)
 
 ## ⚠️ Known limitations (please read!)
 
@@ -49,19 +53,11 @@ The image carries Meta's stock telemetry as shipped. The
 and [QuestEnhancer](https://github.com/Bubbagum88/QuestEnhancer) fixes are separate projects and are not
 baked in. They are built for Magisk, this image has no Magisk, and none has been tested on it.
 
-## 📦 Get it
-
-**Download:** link to be added. **SHA-256:** to be added.
-
-- `meta-stock-31-system.img`
-- `lineage-boot.img`
-- `lineage-make-data.sh`
-
 ## ⚡ Flash it
 
 You need an unlocked bootloader, stock firmware in slot a, **root on stock** (for step 1) and a PC with
 platform-tools. Back up `persist` first and read [the safety rules](../../../vr-build/SAFETY.md). Put the
-three files in your platform-tools folder.
+three downloaded files in your platform-tools folder.
 
 **1. Make LineageOS's storage** (on stock, needs about 12 GB free). Without this, nothing you do in
 LineageOS survives a reboot.
@@ -102,8 +98,24 @@ cd C:\platform-tools
 🚫 Never run `fastboot oem lock`, never flash XBL or ABL, and never choose factory reset in recovery,
 because both slots share `userdata`.
 
-## 📚 More
+## 🐛 Expect issues, and please report them!
 
-🔍 [What went wrong and how we found it](STRUGGLES.md), with log lines.
+Open an issue at https://github.com/Bubbagum88/lineage_device_oculus_monterey/issues with what you did,
+what you saw and your headset's logs. This collects them:
 
-💙 Built on [literallycat's monterey device tree](https://github.com/literallycat/lineage_device_oculus_monterey).
+```
+cd C:\platform-tools
+.\adb shell "su -c meta20-bundle"
+.\adb pull /sdcard/diag20.tar
+```
+
+👀 Logs can hold your serial number, Wi-Fi name and IP address. Check them before posting them in public.
+
+## 🤝 Come help!
+
+There's plenty to do, starting with sign-in. Testers with other headsets, fixes and pull requests are all
+welcome, with or without an AI helper. 🤖
+
+💙 Thanks to [literallycat](https://github.com/literallycat/lineage_device_oculus_monterey) for the
+monterey device tree this is built on, and to everyone who has helped along the way. This is just the
+beginning! 🌅
