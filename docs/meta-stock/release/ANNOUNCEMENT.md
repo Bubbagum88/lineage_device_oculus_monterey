@@ -1,5 +1,5 @@
 <!-- DRAFT. Not announced anywhere. Before posting: add the download link and full checksums,
-and confirm the files listed under "Get it" are the ones uploaded. -->
+confirm the files listed under "Links" are the ones uploaded, and turn on Issues for the repo. -->
 
 # 🚀🎉 META'S VR ON LINEAGEOS FOR THE ORIGINAL QUEST IS HERE!!! 🥽🔥
 
