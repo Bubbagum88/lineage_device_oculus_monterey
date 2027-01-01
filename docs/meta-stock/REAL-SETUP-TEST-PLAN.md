@@ -54,6 +54,10 @@ Then, each on its own go:
 10. Sign in only after step 4 has passed and the account is chosen.
 11. Roll back any time: flash image 31.
 
+## The build
+
+Image 32 was built and checked; its exact contents, the stock comparison and the anti-brick analysis are in [IMAGE-32.md](IMAGE-32.md).
+
 ## Pass
 
 Meta's setup starts by itself, each screen advances, Guardian setup appears without any flag set by hand, sign-in completes, and the headset stays up for 10 minutes after a reboot.

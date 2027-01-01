@@ -26,3 +26,4 @@ One test per item. A release needs every line PASS on a clean flash of the final
 | 20 | Crash scan | Tombstones, ANR, `Fatal signal` in a full log pull | None new; known: `calibrationserver` abort from read-only `/persist` |
 | 21 | Second headset | Repeat items 3 to 10 on another unit | Same results |
 | 22 | Release contents | List the release files | Scripts and overlay only; no Meta binaries, keys or logos |
+| 23 | Meta online cannot break it | Signed in and online for 24 h: watch `update_engine` starts, NuxOta update lines, unexpected reboots | `update_engine` never runs; NuxOta logs "skipping update" (or no update branch); no reboot, system partition hash unchanged after |
